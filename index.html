@@ -501,12 +501,80 @@
                                 </select>
                             </div>
                         </div>
-
-                        <div class="card-panel">
+                <div class="card-panel">
                             <h3 class="card-panel-title">Ejercicios Asignados para el Día</h3>
                             <div class="dynamic-list" id="client-routine-list"></div>
                         </div>
                     </div>
+
+                    <div id="sub-alimentacion" class="sub-view">
+    <div class="card-panel">
+        <h3 class="card-panel-title">Plan Nutricional</h3>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Cliente</label>
+                <select id="nutrition-client-select" class="premium-select"></select>
+            </div>
+            <div class="form-group">
+                <label>Objetivo nutricional</label>
+                <select id="nutrition-goal-select" class="premium-select">
+                    <option value="Pérdida de peso">Pérdida de peso</option>
+                    <option value="Hipertrofia">Hipertrofia</option>
+                    <option value="Recomposición corporal">Recomposición corporal</option>
+                    <option value="Mantenimiento">Mantenimiento</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Calorías objetivo</label>
+                <input type="number" id="nutrition-calories" class="premium-input" min="0" />
+            </div>
+            <div class="form-group">
+                <label>Proteínas (g)</label>
+                <input type="number" id="nutrition-proteins" class="premium-input" min="0" />
+            </div>
+            <div class="form-group">
+                <label>Carbohidratos (g)</label>
+                <input type="number" id="nutrition-carbs" class="premium-input" min="0" />
+            </div>
+            <div class="form-group">
+                <label>Grasas (g)</label>
+                <input type="number" id="nutrition-fats" class="premium-input" min="0" />
+            </div>
+            <div class="form-group">
+                <label>Agua diaria (L)</label>
+                <input type="number" id="nutrition-water" class="premium-input" min="0" step="0.1" />
+            </div>
+        </div>
+        <button type="button" class="btn-primary btn-block" onclick="appState.newNutritionPlan()">Nuevo Plan</button>
+        <div class="panel--spaced">
+            <button type="button" class="btn-primary btn-block" onclick="appState.saveNutritionPlan()">Guardar Plan</button>
+        </div>
+        <div class="panel--spaced">
+            <button type="button" class="btn-outline btn-small" onclick="appState.addNutritionMeal()">+ Agregar comida</button>
+        </div>
+        <div class="table-responsive">
+            <table class="data-table" id="nutrition-meals-table">
+                <thead>
+                    <tr>
+                        <th>Comida</th>
+                        <th>Hora</th>
+                        <th>Alimento</th>
+                        <th>Cantidad</th>
+                        <th>Unidad</th>
+                        <th>Calorías</th>
+                        <th>Proteínas</th>
+                        <th>Carbohidratos</th>
+                        <th>Grasas</th>
+                        <th>Observaciones</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 
                     <div id="client-sub-alimentacion" class="sub-view">
                         <div class="card-panel">
@@ -542,10 +610,14 @@
                         <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path></svg>
                         Entrenamientos
                     </a>
-                    <a id="nav-reportes" class="nav-item" href="#sub-reportes" onclick="return appState.navigatePortal('sub-reportes', this, event)">
-                        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                        Reportes
-                    </a>
+                    <a id="nav-alimentacion" class="nav-item" href="#sub-alimentacion" onclick="return appState.navigatePortal('sub-alimentacion', this, event)">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+    Alimentación
+</a>
+<a id="nav-reportes" class="nav-item" href="#sub-reportes" onclick="return appState.navigatePortal('sub-reportes', this, event)">
+    <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+    Reportes
+</a>
                     <a id="nav-configuracion" class="nav-item" href="#sub-configuracion" onclick="return appState.navigatePortal('sub-configuracion', this, event)">
                         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l-.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
                         Configuración
@@ -658,12 +730,58 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Grupo muscular</label>
+                                    <select id="constructor-muscle-select" class="premium-select" onchange="appState.updateExerciseOptions()">
+                                        <option value="Pecho">Pecho</option>
+                                        <option value="Espalda">Espalda</option>
+                                        <option value="Piernas">Piernas</option>
+                                        <option value="Hombros">Hombros</option>
+                                        <option value="Brazos">Brazos</option>
+                                        <option value="Abdomen">Abdomen</option>
+                                        <option value="Cardio">Cardio</option>
+                                        <option value="Full Body">Full Body</option>
+                                        <option value="Core">Core</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Ejercicio</label>
+                                    <select id="constructor-exercise-select" class="premium-select"></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Descanso</label>
+                                    <select id="constructor-rest-select" class="premium-select">
+                                        <option value="30 seg">30 seg</option>
+                                        <option value="45 seg">45 seg</option>
+                                        <option value="60 seg">60 seg</option>
+                                        <option value="90 seg">90 seg</option>
+                                        <option value="120 seg">120 seg</option>
+                                        <option value="180 seg">180 seg</option>
+                                        <option value="Sin descanso">Sin descanso</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Series</label>
+                                    <input type="number" id="constructor-sets-input" class="premium-input" min="1" step="1" value="4">
+                                </div>
+                                <div class="form-group">
+                                    <label>Repeticiones</label>
+                                    <input type="number" id="constructor-reps-input" class="premium-input" min="1" step="1" value="10">
+                                </div>
+                                <div class="form-group">
+                                    <label>Peso (kg)</label>
+                                    <input type="number" id="constructor-weight-input" class="premium-input" min="0" step="0.5" value="0">
+                                </div>
+                            </div>
                             <div class="form-group">
-                                <label>Plan de entrenamiento</label>
-                                <textarea id="training-plan-input" class="premium-input" rows="6" placeholder="Ej: Press de banca | Pecho | 4 | 8-12 | 64 kg"></textarea>
+                                <label>Observaciones</label>
+                                <textarea id="constructor-notes-input" class="premium-input" rows="3" placeholder="Añade notas o indicaciones para este ejercicio."></textarea>
                             </div>
                             <button type="button" class="btn-primary btn-block" onclick="appState.assignTrainingRoutine()">Asignar Rutina</button>
-                            <p class="subtle-note">Usa formato: Nombre | Músculo | Series | Reps | Carga</p>
+                            <p class="subtle-note">Completa los campos del ejercicio para asignarlo correctamente al cliente.</p>
                         </div>
                     </div>
 
@@ -726,9 +844,9 @@
                     { title: "Pago confirmado", message: "Tu suscripción mensual está al día." }
                 ],
                 diet: [
-                    { time: "Desayuno", food: "4 claras + 2 huevos enteros, avena integral, frutas rojas" },
-                    { time: "Almuerzo", food: "220 g pechuga de pollo, arroz integral, brócoli al vapor" },
-                    { time: "Cena", food: "Salmón al horno, quinoa, espárragos" }
+                    { time: "Desayuno", food: "4 claras + 2 huevos enteros, avena integral, frutas rojas", quantity: "1 porción", calories: 450, proteins: 35, carbs: 50, fats: 10, water: 250, observations: "" },
+                    { time: "Almuerzo", food: "220 g pechuga de pollo, arroz integral, brócoli al vapor", quantity: "1 porción", calories: 600, proteins: 45, carbs: 70, fats: 12, water: 300, observations: "" },
+                    { time: "Cena", food: "Salmón al horno, quinoa, espárragos", quantity: "1 porción", calories: 550, proteins: 40, carbs: 45, fats: 15, water: 250, observations: "" }
                 ],
                 workout: {
                     "Lunes": [
@@ -1350,6 +1468,19 @@
                 const options = clientesData.map(cliente => `<option value="${cliente.id}">${cliente.nombre}</option>`).join('');
                 clientSelect.innerHTML = options;
                 reportSelect.innerHTML = options;
+                this.updateExerciseOptions();
+            },
+
+            exerciseLibrary: {
+                'Pecho': ['Press de banca', 'Fondos', 'Aperturas con mancuernas', 'Press inclinado'],
+                'Espalda': ['Remo con barra', 'Dominadas asistidas', 'Peso muerto', 'Jalón al pecho'],
+                'Piernas': ['Sentadillas', 'Peso muerto rumano', 'Prensa', 'Zancadas'],
+                'Hombros': ['Press militar', 'Elevaciones laterales', 'Pájaros', 'Face pull'],
+                'Brazos': ['Curl con barra', 'Extensión de tríceps', 'Curl martillo', 'Fondos en máquina'],
+                'Abdomen': ['Planchas', 'Crunch', 'Elevaciones de piernas', 'Russian twist'],
+                'Cardio': ['HIIT en cinta', 'Remo', 'Sprints', 'Bicicleta'],
+                'Full Body': ['Circuito funcional', 'Burpees', 'Kettlebell swing', 'Thrusters'],
+                'Core': ['Ab wheel', 'Crunch con cable', 'Plancha lateral', 'Superman']
             },
 
             populateTrainingBuilder: function() {
@@ -1357,35 +1488,64 @@
                 const selectedClientId = Number(clientSelect.value || clientesData[0]?.id);
                 const day = document.getElementById('constructor-day-select').value;
                 const cliente = clientesData.find(c => c.id === selectedClientId);
-                const placeholder = cliente ? `Plan actual para ${cliente.nombre} (${day})` : 'Selecciona un cliente para construir la rutina.';
-                const input = document.getElementById('training-plan-input');
-                if(input) input.placeholder = placeholder;
+                if(document.getElementById('constructor-muscle-select')) {
+                    this.updateExerciseOptions();
+                }
             },
 
             assignTrainingRoutine: function() {
                 const clientId = Number(document.getElementById('constructor-client-select').value);
                 const day = document.getElementById('constructor-day-select').value;
-                const planText = document.getElementById('training-plan-input').value.trim();
+                const exerciseSelect = document.getElementById('constructor-exercise-select');
+                const muscleSelect = document.getElementById('constructor-muscle-select');
+                const setsInput = document.getElementById('constructor-sets-input');
+                const repsInput = document.getElementById('constructor-reps-input');
+                const weightInput = document.getElementById('constructor-weight-input');
+                const restSelect = document.getElementById('constructor-rest-select');
+                const notesInput = document.getElementById('constructor-notes-input');
                 const cliente = clientesData.find(c => c.id === clientId);
 
-                if(!cliente || !planText) {
-                    alert('Selecciona cliente y completa el plan de entrenamiento.');
-                    return;
-                }
+                const name = exerciseSelect ? exerciseSelect.value.trim() : '';
+                const muscle = muscleSelect ? muscleSelect.value.trim() : '';
+                const sets = Number(setsInput ? setsInput.value : 0);
+                const reps = Number(repsInput ? repsInput.value : 0);
+                const weightKg = Number(weightInput ? weightInput.value : 0);
+                const rest = restSelect ? restSelect.value : '';
+                const notes = notesInput ? notesInput.value.trim() : '';
 
-                const [name, muscle, sets, reps, weight] = planText.split('|').map(item => item.trim());
-                if(!name || !muscle || !sets || !reps || !weight) {
-                    alert('Usa el formato: Nombre | Músculo | Series | Reps | Carga');
+                if(!cliente || !name || !muscle || !sets || !reps || isNaN(weightKg) || !rest) {
+                    alert('Selecciona cliente y completa todos los campos del ejercicio.');
                     return;
                 }
 
                 cliente.workout = cliente.workout || {};
                 cliente.workout[day] = cliente.workout[day] || [];
-                cliente.workout[day].push({ muscle, name, sets, reps, weight });
+                cliente.workout[day].push({ 
+                    muscle,
+                    name,
+                    sets: sets.toString(),
+                    reps: reps.toString(),
+                    weight: weightKg > 0 ? `${weightKg} kg` : '-',
+                    weightKg,
+                    rest,
+                    notes
+                });
 
-                document.getElementById('training-plan-input').value = '';
+                if(notesInput) notesInput.value = '';
+                if(setsInput) setsInput.value = 4;
+                if(repsInput) repsInput.value = 10;
+                if(weightInput) weightInput.value = 0;
+
                 alert(`Rutina asignada a ${cliente.nombre} para ${day}.`);
                 this.initCoachDashboard();
+            },
+
+            updateExerciseOptions: function() {
+                const muscleSelect = document.getElementById('constructor-muscle-select');
+                const exerciseSelect = document.getElementById('constructor-exercise-select');
+                if(!muscleSelect || !exerciseSelect) return;
+                const exercises = this.exerciseLibrary[muscleSelect.value] || [];
+                exerciseSelect.innerHTML = exercises.map(option => `<option value="${option}">${option}</option>`).join('');
             },
 
             renderCoachActivityFeed: function() {
@@ -1589,9 +1749,15 @@
                             <div class="list-item-content">
                                 <span class="list-item-title diet-time">${d.time}</span>
                                 <span class="list-item-desc diet-food">${d.food}</span>
+                                <span class="list-item-desc diet-quantity">Cantidad: ${d.quantity || '-'}</span>
+                                <span class="list-item-desc diet-calories">Calorías: ${d.calories || '-'}</span>
+                                <span class="list-item-desc diet-proteins">Proteínas: ${d.proteins || '-'} g</span>
+                                <span class="list-item-desc diet-carbs">Carbohidratos: ${d.carbs || '-'} g</span>
+                                <span class="list-item-desc diet-fats">Grasas: ${d.fats || '-'} g</span>
+                                <span class="list-item-desc diet-water">Agua: ${d.water || '-'} ml</span>
+                                <span class="list-item-desc diet-observations">${d.observations || ''}</span>
                             </div>
-                        </div>
-                    `;
+                        </div>`;
                 });
             },
 
@@ -1618,8 +1784,16 @@
                     if(subViewId === 'sub-entrenamientos') this.populateTrainingBuilder();
                 }, 300);
                 return false;
+            },
+
+            populateTrainingBuilder: function() {
+                console.log('Training builder populated');
+            },
+
+            renderCoachActivityFeed: function() {
+                console.log('Activity feed rendered');
             }
-        };
+
 
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const heroBg = document.querySelector('.bg-custom-image');
