@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leo Personal Trainer | F L O W F i t n e s s</title>
+    
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="preload" href="assets/img/Sentadillas.png" as="image" fetchpriority="high">
+        <link rel="icon" href="favicon.ico">
+        <meta name="description" content="Leo Personal Trainer presenta F L O W F i t n e s s, el portal premium para entrenamiento personal, nutrición y rendimiento de atletas." />
+        <meta name="theme-color" content="#FFFFFF" />
+        <meta name="robots" content="index, follow" />
+        <style>
+        :root {
+            --bg-base: #FFFFFF;
+            --text-main: #FFFFFF;
+            --text-muted: #D8D8D8;
+            --primary: #39FF88;
+            --primary-hover: #00FF6A;
+            --primary-glow: rgba(57,255,136,0.18);
+            --support: #8AFFC1;
+
+            --border-light: rgba(255,255,255,0.10);
+            --border-hover: rgba(255,255,255,0.22);
+
+            --glass-bg: rgba(8,8,8,0.60);
+            --glass-border: 1px solid var(--border-light);
+            --glass-blur: blur(12px);
+
+            --transition-smooth: all 0.36s cubic-bezier(0.2, 0.9, 0.2, 1);
+            --shadow-premium: 0 18px 50px rgba(0, 0, 0, 0.7);
+            --shadow-glow: 0 0 32px var(--primary-glow);
+            --bg-surface-hover: rgba(255,255,255,0.06);
+            --text-dim: rgba(255,255,255,0.45);
+
+            --sidebar-width: 260px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+        body {
+            background: #050505;
+            color: var(--text-main);
+            font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-custom-image {
+            position: fixed;
+            inset: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            background-image: image-set(
+                url("assets/img/Sentadillas.png") type("image/png"),
+                url("assets/img/Sentadillas.png") type("image/png"),
+                url("assets/img/Sentadillas.png") type("image/png")
+            );
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -3;
+            will-change: transform;
+            transform: translate3d(0, 0, 0) scale(1.04);
+            filter: brightness(0.82) contrast(1.08);
+        }
+
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(5, 5, 5, 0.28), rgba(5, 5, 5, 0.62) 40%, rgba(5, 5, 5, 0.88));
+        }
+
+        #app { flex: 1; display: flex; width: 100%; min-height: 100vh; position: relative; z-index: 1; }
+        .view { display: none; width: 100%; height: 100%; opacity: 0; transition: opacity 0.45s ease, transform 0.45s ease; transform: translateY(10px); }
+        
+        .view-centered.active { display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 1; transform: translateY(0); text-align: center; }
+        .view-portal.active { display: flex; flex-direction: row; opacity: 1; transform: translateY(0); overflow: hidden; }
+
+        .sub-view { display: none; opacity: 0; transition: opacity 0.35s ease, transform 0.35s ease; transform: translateY(14px); flex-direction: column; gap: 2rem; }
+        .sub-view.active { display: flex; opacity: 1; transform: translateY(0); animation: fadeInUp 0.45s forwards; }
+        .observe-hidden { opacity: 0; transform: translateY(18px); will-change: opacity, transform; }
+        .observe-visible { opacity: 1; transform: translateY(0); transition: opacity 0.55s ease, transform 0.55s ease; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0px); } }
+
+        .animate-up-1 { animation: fadeInUp 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) 0.08s forwards; opacity: 0; }
+        .animate-up-2 { animation: fadeInUp 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) 0.16s forwards; opacity: 0; }
+        .animate-up-3 { animation: fadeInUp 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) 0.24s forwards; opacity: 0; }
+
+        .btn-premium { background: linear-gradient(180deg, var(--primary) 0%, var(--support) 100%); color: #04120a; border: none; padding: 18px 44px; font-size: 18px; font-weight: 800; border-radius: 999px; cursor: pointer; transition: var(--transition-smooth); display: inline-flex; align-items: center; gap: 12px; letter-spacing: 0.06em; box-shadow: 0 8px 30px rgba(0,0,0,0.5), var(--shadow-glow); }
+        .btn-premium:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 18px 60px rgba(0,0,0,0.6), 0 0 42px rgba(0,255,106,0.08); background: linear-gradient(180deg, var(--primary-hover) 0%, var(--primary) 100%); }
+
+        .btn-primary { background: var(--primary); color: #04120a; border: none; padding: 10px 20px; font-size: 14px; font-weight: 700; border-radius: 12px; cursor: pointer; transition: var(--transition-smooth); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-primary:hover { background: var(--primary-hover); box-shadow: var(--shadow-glow); color: #04120a; }
+
+        .btn-outline { background: transparent; color: var(--text-main); border: 1px solid var(--border-light); padding: 10px 20px; font-size: 14px; font-weight: 600; border-radius: 12px; cursor: pointer; transition: var(--transition-smooth); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-outline:hover { background: rgba(255,255,255,0.04); border-color: var(--border-hover); }
+        .btn-small { padding: 8px 14px; font-size: 0.85rem; }
+        .btn-outline.btn-small { padding: 8px 14px; font-size: 0.85rem; }
+        .btn-block { width: 100%; justify-content: center; }
+        .kpi-trend.muted { color: var(--text-muted); background: transparent; }
+        .subtle-note.strong { font-weight: 600; }
+        .list-placeholder { color: var(--text-muted); font-size: 0.9rem; padding: 1.5rem; text-align: center; }
+        .badge { display: inline-flex; align-items: center; justify-content: center; background: rgba(34,197,94,0.15); color: var(--primary); padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+        .diet-time { color: var(--primary); }
+        .diet-food { color: var(--text-main); font-size: 0.95rem; }
+        .table-header { color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8; }
+        .table-cell { padding: 16px 12px; text-align: left; }
+        .table-row { border-top: 1px solid rgba(255,255,255,0.08); }
+        .status-tag { font-weight: 700; }
+        .status-tag.active { color: var(--primary); }
+        .status-tag.inactive { color: #EF4444; }
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table tbody tr { border-top: 1px solid rgba(255,255,255,0.08); }
+        .nav-item.nav-cta { margin-top: 1rem; color: var(--primary); border-color: rgba(57,255,136,0.25); background: rgba(57,255,136,0.08); }
+        .nav-item.nav-cta:hover { background: rgba(57,255,136,0.16); }
+        .hero-actions { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .role-cta { color: var(--primary); font-size: 0.95rem; font-weight: 600; margin-top: auto; display: flex; align-items: center; gap: 6px; }
+        .action-footer { margin-top: 3rem; }
+        .logout-action { color: #ef4444; }
+        .toolbar-group { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 400px; }
+        .toolbar-group label { font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
+        .subtle-note { font-size: 0.85rem; color: var(--text-muted); }
+        .table-responsive { overflow-x: auto; margin-top: 1rem; }
+        .data-table { width: 100%; min-width: 640px; border-collapse: collapse; }
+        .data-table th, .data-table td { padding: 16px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .data-table th { color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
+        .data-table tr:hover { background: rgba(255,255,255,0.04); }
+        .panel--stacked { display: flex; flex-direction: column; }
+        .card-panel--wide { max-width: 800px; margin: 0 auto; width: 100%; }
+        .panel--spaced { margin-top: 1.5rem; }
+        .chart-container--tall { height: 350px; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.5rem; }
+        .form-group label { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+        .premium-input, .premium-select { background: rgba(0,0,0,0.5); border: 1px solid var(--border-light); padding: 12px 16px; border-radius: 10px; color: var(--text-main); font-family: 'Manrope', sans-serif; transition: var(--transition-smooth); outline: none; width: 100%; font-size: 0.95rem; }
+        .premium-select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; padding-right: 40px; }
+        .premium-select option { background: #111; color: var(--text-main); }
+        .premium-input:focus, .premium-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(57, 255, 136, 0.14); background: rgba(0,0,0,0.8); }
+        
+        .card-panel { background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: var(--glass-border); border-radius: 20px; padding: 2rem; position: relative; overflow: hidden; box-shadow: var(--shadow-premium); }
+        .card-panel-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-light); padding-bottom: 1rem;}
+        
+        .dynamic-list { display: flex; flex-direction: column; gap: 10px; margin-top: 1.5rem; }
+        .list-item { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 12px 16px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; transition: var(--transition-smooth); }
+        .list-item:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+        .list-item-content { display: flex; flex-direction: column; gap: 4px; }
+        .list-item-title { font-weight: 500; font-size: 0.95rem; }
+        .list-item-desc { font-size: 0.8rem; color: var(--text-muted); }
+
+        .splash-container { text-align: center; max-width: 980px; padding: 4rem 2rem 5rem; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .logo-abstract { margin: 0 auto 2rem; display: inline-flex; align-items: center; justify-content: center; gap: 1rem; padding: 1rem 1.25rem; border-radius: 28px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); box-shadow: 0 24px 60px rgba(0,0,0,0.22); animation: float 6s ease-in-out infinite; cursor: pointer; }
+        .logo-mark { width: 52px; height: 52px; border-radius: 18px; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(57,255,136,0.22), rgba(255,255,255,0.12)); color: #050505; font-family: 'Anton', sans-serif; font-size: 1rem; font-weight: 800; letter-spacing: 0.12em; }
+        .logo-wordmark { font-family: 'Manrope', sans-serif; font-size: 1rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; color: var(--support); margin: 0; }
+        .logo-subline { font-family: 'Manrope', sans-serif; color: var(--text-muted); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; margin-top: 0.2rem; }
+        .splash-title { font-family: 'Anton', sans-serif; font-size: 5.6rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 1.4rem; line-height: 0.92; text-transform: uppercase; color: #ffffff; text-shadow: 0 0 10px rgba(255,255,255,.25), 0 8px 30px rgba(0,0,0,.55);}
+        .splash-subtitle { font-family: 'Manrope', sans-serif; font-size: 1.35rem; color: var(--text-muted); margin-bottom: 3rem; font-weight: 400; max-width: 620px; line-height: 1.7; letter-spacing: 0.01em; }
+        .hero-meta { display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 1rem; color: rgba(255,255,255,0.75); font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase; }
+        .hero-meta span { display: inline-flex; align-items: center; gap: 0.5rem; }
+        .hero-meta .meta-pill { padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); }
+        .hero-meta .meta-brand { color: #ffffff; opacity: 0.8; }
+        .role-container { text-align: center; max-width: 950px; padding: 2rem; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .role-header h2 { font-size: 3rem; font-weight: 800; margin-bottom: 0.75rem; letter-spacing: -0.03em; text-transform: uppercase; background: linear-gradient(180deg, #FFFFFF 0%, #888888 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .role-header p { color: var(--text-muted); font-size: 1.15rem; margin-bottom: 3.5rem; font-weight: 400; }
+        .role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 2.5rem; width: 100%; }
+        .role-card { background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: var(--glass-border); border-radius: 28px; padding: 3.5rem 2.5rem; text-align: center; cursor: pointer; transition: var(--transition-smooth); position: relative; overflow: hidden; box-shadow: var(--shadow-premium); display: flex; flex-direction: column; align-items: center; }
+        .role-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 28px; padding: 2px; background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; pointer-events: none; transition: var(--transition-smooth); }
+        .role-card:hover { transform: translateY(-10px) scale(1.02); background: rgba(25, 25, 25, 0.85); }
+        .role-card:hover::before { background: linear-gradient(135deg, var(--primary), transparent); }
+        .role-icon { width: 70px; height: 70px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; transition: var(--transition-smooth); color: #fff; }
+        .role-card:hover .role-icon { background: rgba(57, 255, 136, 0.12); border-color: rgba(57, 255, 136, 0.38); color: var(--primary); transform: scale(1.1); }
+        .role-icon svg { width: 30px; height: 30px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+        .role-title { font-size: 2rem; font-weight: 700; margin-bottom: 1.25rem; letter-spacing: -0.02em; }
+        .role-features { list-style: none; margin-bottom: 2.5rem; text-align: left; width: 100%; padding-left: 1rem; }
+        .role-features li { color: var(--text-muted); margin-bottom: 0.85rem; font-size: 1.05rem; display: flex; gap: 12px; align-items: center; }
+        .role-features li::before { content: ''; display: inline-block; width: 7px; height: 7px; background: var(--text-dim); border-radius: 50%; transition: var(--transition-smooth); }
+        .role-card:hover .role-features li::before { background: var(--primary); box-shadow: 0 0 10px var(--primary); }
+
+        .sidebar { width: var(--sidebar-width); background: rgba(10, 10, 10, 0.9); backdrop-filter: blur(25px); border-right: var(--glass-border); display: flex; flex-direction: column; padding: 2rem 1.5rem; gap: 1rem; z-index: 10; }
+        .sidebar-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 3rem; padding-left: 0.5rem; cursor: pointer; transition: var(--transition-smooth); }
+        .sidebar-brand:hover { opacity: 0.8; }
+        .sidebar-brand svg { width: 32px; height: 32px; }
+        .sidebar-brand span { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.03em; }
+        
+        .nav-menu { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: var(--transition-smooth); cursor: pointer; }
+        .nav-item svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; opacity: 0.7; transition: var(--transition-smooth); }
+        .nav-item:hover { background: rgba(255,255,255,0.06); color: var(--text-main); }
+        .nav-item.active { background: rgba(57, 255, 136, 0.16); color: var(--primary); }
+        .nav-item.active svg { opacity: 1; }
+
+        .user-profile-sm { margin-top: auto; padding: 12px; background: var(--glass-bg); border: var(--glass-border); border-radius: 16px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: var(--transition-smooth); }
+        .user-profile-sm:hover { border-color: var(--border-hover); background: rgba(255,255,255,0.06); }
+        .avatar { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, #2a2a2a, #1a1a1a); display: flex; align-items: center; justify-content: center; font-weight: 600; color: var(--primary); border: 1px solid var(--border-light); }
+        .user-info { display: flex; flex-direction: column; }
+        .user-info .name { font-size: 0.9rem; font-weight: 600; }
+        .user-info .role { font-size: 0.75rem; color: var(--text-muted); }
+
+        .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow-y: auto; position: relative; }
+        .dashboard-header { padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 5; background: linear-gradient(to bottom, rgba(5,5,5,0.9) 20%, rgba(5,5,5,0)); }
+        .panel-header h3, .panel-title, .card-panel-title { margin: 0; }
+        .header-title h1 { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; transition: var(--transition-smooth); }
+        .header-title p { color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; transition: var(--transition-smooth); }
+        .header-actions { display: flex; align-items: center; gap: 1rem; }
+        
+        .icon-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--glass-bg); border: var(--glass-border); display: flex; align-items: center; justify-content: center; color: var(--text-main); cursor: pointer; transition: var(--transition-smooth); position: relative; box-shadow: var(--shadow-premium); }
+        .icon-btn:hover { background: var(--bg-surface-hover); }
+
+        .logo-wordmark { display: block; margin-top: 0.85rem; font-size: 0.95rem; letter-spacing: 0.08em; font-weight: 700; color: var(--text-main); }
+        .accent { color: var(--primary); }
+
+        .dashboard-content { padding: 0 3rem 3rem 3rem; display: flex; flex-direction: column; flex: 1;}
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+        .kpi-card { background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: var(--glass-border); border-radius: 20px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; transition: var(--transition-smooth); position: relative; overflow: hidden; box-shadow: var(--shadow-premium); }
+        .kpi-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.25); box-shadow: 0 10px 30px rgba(0,0,0,0.7); }
+        .kpi-header { display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-size: 0.9rem; }
+        .kpi-icon { width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: var(--primary); }
+        .kpi-value { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.04em; display: flex; align-items: baseline; gap: 8px; }
+        .kpi-trend { font-size: 0.85rem; font-weight: 500; padding: 4px 8px; border-radius: 100px; background: rgba(57, 255, 136, 0.14); color: var(--primary); }
+        
+        .main-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+        .panel { background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: var(--glass-border); border-radius: 20px; padding: 1.5rem; box-shadow: var(--shadow-premium); }
+        .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .panel-title { font-size: 1.1rem; font-weight: 600; }
+        .chart-container { width: 100%; height: 280px; position: relative; }
+
+        .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: var(--glass-border); padding: 1rem 1.5rem; border-radius: 16px; margin-bottom: 1.5rem; box-shadow: var(--shadow-premium); }
+
+
+        .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+        .skip-link:focus { left: 18px; top: 18px; width: auto; height: auto; padding: 8px 12px; background: rgba(0,0,0,0.7); color: var(--text-main); border-radius: 6px; z-index: 9999; text-decoration: none; }
+
+        :focus { outline: none; }
+        .btn-premium:focus-visible, .btn-primary:focus-visible, .btn-outline:focus-visible, .nav-item:focus-visible, .icon-btn:focus-visible, .role-card:focus-visible, .user-profile-sm:focus-visible { box-shadow: 0 0 0 4px rgba(57,255,136,0.12), 0 10px 30px rgba(0,0,0,0.6); border-radius: 12px; }
+        .role-card:focus-visible { outline: 2px solid rgba(57,255,136,0.12); }
+        .btn-premium:active { transform: translateY(-2px) scale(0.995); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-up-1, .animate-up-2, .animate-up-3, .logo-abstract { animation: none !important; transition: none !important; }
+            .bg-custom-image, .view, .sub-view, .observe-hidden, .observe-visible { transition: none !important; }
+        }
+
+        @media (max-width: 1024px) { .main-grid, .form-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+            .splash-title { font-size: 3rem; }
+            .role-header h2 { font-size: 2.4rem; }
+            .btn-premium { padding: 14px 28px; font-size: 16px; }
+            .view-portal.active { flex-direction: column; }
+            .sidebar { width: 100%; padding: 1rem; flex-direction: column; align-items: flex-start; justify-content: flex-start; border-right: none; border-bottom: var(--glass-border); }
+            .sidebar-brand { margin-bottom: 0.75rem; }
+            .nav-menu { width: 100%; }
+            .nav-menu .nav-item { width: 100%; }
+            .user-profile-sm { width: 100%; justify-content: flex-start; margin-top: 1rem; }
+            .dashboard-header { padding: 1.5rem; flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .dashboard-content { padding: 0 1.5rem 1.5rem 1.5rem; }
+            .toolbar { flex-wrap: wrap; gap: 1rem; }
+            .toolbar-group { max-width: 100%; }
+            .table-responsive { min-width: 0; }
+            .panel--stacked { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#app" class="skip-link">Saltar al contenido</a>
+    <div class="bg-custom-image" aria-hidden="true" role="presentation"></div>
+    <div class="bg-overlay" aria-hidden="true" role="presentation"></div>
+
+    <div id="app">
+            <main id="view-splash" class="view view-centered active">
+            <div class="splash-container">
+                <div class="logo-abstract animate-up-1" onclick="appState.goToHome()" title="Ir a la página principal" tabindex="0" role="button" aria-label="Ir a la página principal">
+                    <div class="logo-mark">LF</div>
+                    <div>
+                        <div class="logo-wordmark">Leo Personal Trainer</div>
+                        <div class="logo-subline">Performance Coaching</div>
+                    </div>
+                </div>
+                    <h1 class="splash-title animate-up-2"><span>FLOW</span><br><span class="accent">FITNESS</span></h1>
+                    <p class="splash-subtitle animate-up-3">Cada entrenamiento deja una huella. Cada progreso queda registrado.</p>
+                <div class="animate-up-3 hero-actions">
+                    <button type="button" class="btn-premium" onclick="appState.navigate('view-role')" aria-label="Iniciar entrenamiento">
+                        COMENZAR AHORA
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                </div>
+                <div class="hero-meta animate-up-3">
+                    <span class="meta-pill">DEMO v1.0</span>
+                    <span class="meta-brand">Powered by KaiFx</span>
+                </div>
+            </div>
+        </main>
+
+        <main id="view-role" class="view view-centered">
+            <div class="role-container">
+                <div class="role-header animate-up-1">
+                    <h2 class="clickable-title" onclick="appState.goToHome()" title="Volver al Inicio">Selecciona tu Perfil</h2>
+                    <p>Elige tu acceso para dominar tus objetivos de alto rendimiento</p>
+                </div>
+                <div class="role-grid">
+                    <div class="role-card animate-up-2" onclick="appState.selectRole('entrenador')" tabindex="0" role="button" aria-label="Portal Entrenador">
+                        <div class="role-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></div>
+                        <h3 class="role-title">Portal Entrenador</h3>
+                        <ul class="role-features">
+                            <li>Gestión de atletas con rutinas, pagos y asistencia</li>
+                            <li>Programas de fuerza, hipertrofia y recomposición</li>
+                            <li>Analíticas y reportes de progreso en tiempo real</li>
+                        </ul>
+                        <div class="role-cta">Acceso Portal Entrenador →</div>
+                    </div>
+                    <div class="role-card animate-up-3" onclick="appState.selectRole('cliente')" tabindex="0" role="button" aria-label="Portal Cliente">
+                        <div class="role-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+                        <h3 class="role-title">Portal Cliente</h3>
+                        <ul class="role-features">
+                            <li>Accede a tus rutinas, nutrición y reportes de fuerza</li>
+                            <li>Seguimiento de peso, IMC y grasa corporal</li>
+                            <li>Comunicación directa con Leo para ajustes rápidos</li>
+                        </ul>
+                        <div class="role-cta">Acceso Portal Cliente →</div>
+                    </div>
+                </div>
+                <div class="action-footer">
+                    <button type="button" class="btn-outline btn-small" onclick="appState.goToHome()" aria-label="Volver a la página principal">← Volver a la Página Principal</button>
+                </div>
+            </div>
+        </main>
+
+        <main id="portal-cliente" class="view view-portal">
+            <aside class="sidebar">
+                <div class="sidebar-brand" onclick="appState.goToHome()" title="Ir a la página principal" tabindex="0" role="button" aria-label="Ir a la página principal">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 50C20 33.4315 33.4315 20 50 20C66.5685 20 80 33.4315 80 50" stroke="#39FF88" stroke-width="12" stroke-linecap="round"/>
+                        <circle cx="70" cy="30" r="10" fill="#39FF88"/>
+                    </svg>
+                    <span>Leo</span>
+                </div>
+
+                <nav class="nav-menu" role="navigation" aria-label="Menú principal">
+                    <a id="client-nav-dashboard" class="nav-item active" href="#client-sub-dashboard" onclick="return appState.navigateClientPortal('client-sub-dashboard', this, event)" aria-current="page">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+                        Dashboard
+                    </a>
+                    <a id="client-nav-perfil" class="nav-item" href="#client-sub-perfil" onclick="return appState.navigateClientPortal('client-sub-perfil', this, event)">
+                        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        Mi Perfil
+                    </a>
+                    <a id="client-nav-progreso" class="nav-item" href="#client-sub-progreso" onclick="return appState.navigateClientPortal('client-sub-progreso', this, event)">
+                        <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                        Progreso
+                    </a>
+                    <a id="client-nav-rutina" class="nav-item" href="#client-sub-rutina" onclick="return appState.navigateClientPortal('client-sub-rutina', this, event)">
+                        <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path></svg>
+                        Mi Rutina
+                    </a>
+                    <a id="client-nav-alimentacion" class="nav-item" href="#client-sub-alimentacion" onclick="return appState.navigateClientPortal('client-sub-alimentacion', this, event)">
+                        <svg viewBox="0 0 24 24"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        Alimentación
+                    </a>
+                    <a class="nav-item nav-cta" href="#view-splash" onclick="appState.goToHome(); return false;">
+                        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                        Página Principal
+                    </a>
+                </nav>
+
+                <div class="user-profile-sm" onclick="appState.logout()" title="Cambiar de rol o cerrar sesión" tabindex="0" role="button" aria-label="Cambiar de rol o cerrar sesión">
+                    <div class="avatar" id="client-avatar-initials">CR</div>
+                    <div class="user-info">
+                        <span class="name" id="client-sidebar-name">Carlos Ruiz</span>
+                        <span class="role logout-action">Cerrar Sesión ↗</span>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="main-wrapper">
+                <header class="dashboard-header">
+                    <div class="header-title">
+                        <h1 id="client-header-title">Hola, Carlos 👋</h1>
+                        <p id="client-header-subtitle">Bienvenido a tu portal de entrenamiento personal.</p>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn-outline btn-small" onclick="appState.goToHome()" aria-label="Ir a inicio">🏠 Ir a Inicio</button>
+                        <button type="button" class="icon-btn" aria-label="Buscar">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="dashboard-content">
+                    
+                    <div id="client-sub-dashboard" class="sub-view active">
+                        <div class="kpi-grid">
+                            <div class="kpi-card"><div class="kpi-header"><span>Peso Actual</span><div class="kpi-icon"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div></div><div class="kpi-value" id="dash-peso">75 kg<span class="kpi-trend">Estable</span></div></div>
+                            <div class="kpi-card"><div class="kpi-header"><span>Objetivo Principal</span><div class="kpi-icon"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></div></div><div class="kpi-value" id="dash-objetivo">Hipertrofia</div></div>
+                            <div class="kpi-card"><div class="kpi-header"><span>Rutinas Asignadas</span><div class="kpi-icon"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg></div></div><div class="kpi-value">5 días<span class="kpi-trend muted">Semanal</span></div></div>
+                        </div>
+
+                        <div class="main-grid">
+                            <div class="panel">
+                                <div class="panel-header"><span class="panel-title">Evolución de Peso (Últimos 6 meses)</span></div>
+                                <div class="chart-container"><canvas id="clientProgressChart"></canvas></div>
+                            </div>
+                            <div class="panel panel--stacked">
+                                <div class="panel-header"><span class="panel-title">Estado Nutricional</span></div>
+                                <div class="dynamic-list" id="dash-diet-summary"></div>
+                            </div>
+                        </div>
+                        <div class="panel panel--spaced">
+                            <div class="panel-header"><span class="panel-title">Notificaciones y Pagos</span></div>
+                            <div class="dynamic-list" id="dash-notifications"></div>
+                        </div>
+                    </div>
+
+                    <div id="client-sub-perfil" class="sub-view">
+                        <div class="card-panel card-panel--wide">
+                            <h3 class="card-panel-title">Actualizar Mis Datos Personales</h3>
+                            <form onsubmit="appState.saveClientProfile(event)">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Nombre Completo</label>
+                                        <input type="text" id="cp-nombre" class="premium-input" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Documento de Identidad</label>
+                                        <input type="text" id="cp-doc" class="premium-input" required>
+                                    </div>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Edad</label>
+                                        <input type="number" id="cp-edad" class="premium-input" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Peso Actual</label>
+                                        <input type="text" id="cp-peso" class="premium-input" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Objetivo Principal</label>
+                                    <select id="cp-objetivo" class="premium-select">
+                                        <option value="Hipertrofia">Hipertrofia</option>
+                                        <option value="Pérdida de Peso">Pérdida de Peso</option>
+                                        <option value="Cross Training">Cross Training</option>
+                                        <option value="Mantenimiento">Mantenimiento</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn-primary btn-block">Guardar Cambios</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div id="client-sub-progreso" class="sub-view">
+                        <div class="toolbar">
+                            <div class="toolbar-group">
+                                <label>Parte del Cuerpo:</label>
+                                <select id="progreso-muscle-select" class="premium-select" onchange="appState.updateClientProgresoChart()">
+                                    <option value="Pecho">Pecho</option>
+                                    <option value="Espalda">Espalda</option>
+                                    <option value="Piernas">Piernas</option>
+                                    <option value="Hombros">Hombros</option>
+                                    <option value="Brazos">Brazos</option>
+                                    <option value="Abdomen">Abdomen</option>
+                                    <option value="Cardio">Cardio</option>
+                                </select>
+                            </div>
+                            <span class="subtle-note">Modo Lectura Avanzado</span>
+                        </div>
+
+                        <div class="card-panel">
+                            <div class="panel-header">
+                                <h3 class="panel-title" id="progreso-chart-title">Rendimiento Histórico por Músculo</h3>
+                            </div>
+                            <div class="chart-container chart-container--tall">
+                                <canvas id="clientMuscleChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="client-sub-rutina" class="sub-view">
+                        <div class="toolbar">
+                            <div class="toolbar-group">
+                                <label>Seleccionar Día:</label>
+                                <select id="client-day-select" class="premium-select" onchange="appState.renderClientRoutineDay()">
+                                    <option value="Lunes">Lunes</option>
+                                    <option value="Martes">Martes</option>
+                                    <option value="Miércoles">Miércoles</option>
+                                    <option value="Jueves">Jueves</option>
+                                    <option value="Viernes">Viernes</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="card-panel">
+                            <h3 class="card-panel-title">Ejercicios Asignados para el Día</h3>
+                            <div class="dynamic-list" id="client-routine-list"></div>
+                        </div>
+                    </div>
+
+                    <div id="client-sub-alimentacion" class="sub-view">
+                        <div class="card-panel">
+                            <h3 class="card-panel-title">Tu Plan Nutricional Asignado</h3>
+                            <div class="dynamic-list" id="client-diet-list"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <main id="portal-entrenador" class="view view-portal">
+            <aside class="sidebar">
+                <div class="sidebar-brand" onclick="appState.goToHome()" title="Ir a la página principal" tabindex="0" role="button" aria-label="Ir a la página principal">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 50C20 33.4315 33.4315 20 50 20C66.5685 20 80 33.4315 80 50" stroke="#39FF88" stroke-width="12" stroke-linecap="round"/>
+                        <circle cx="70" cy="30" r="10" fill="#39FF88"/>
+                    </svg>
+                    <span>Leo</span>
+                </div>
+
+                <nav class="nav-menu">
+                    <a id="nav-dashboard" class="nav-item active" href="#sub-dashboard" onclick="return appState.navigatePortal('sub-dashboard', this, event)">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+                        Dashboard
+                    </a>
+                    <a id="nav-clientes" class="nav-item" href="#sub-clientes" onclick="return appState.navigatePortal('sub-clientes', this, event)">
+                        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        Clientes
+                    </a>
+                    <a id="nav-entrenamientos" class="nav-item" href="#sub-entrenamientos" onclick="return appState.navigatePortal('sub-entrenamientos', this, event)">
+                        <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path></svg>
+                        Entrenamientos
+                    </a>
+                    <a id="nav-reportes" class="nav-item" href="#sub-reportes" onclick="return appState.navigatePortal('sub-reportes', this, event)">
+                        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        Reportes
+                    </a>
+                    <a id="nav-configuracion" class="nav-item" href="#sub-configuracion" onclick="return appState.navigatePortal('sub-configuracion', this, event)">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l-.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        Configuración
+                    </a>
+                    <a class="nav-item nav-cta" href="#view-splash" onclick="appState.goToHome(); return false;">
+                        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                        Página Principal
+                    </a>
+                </nav>
+
+                <div class="user-profile-sm" onclick="appState.logout()" title="Cerrar sesión" tabindex="0" role="button" aria-label="Cerrar sesión">
+                    <div class="avatar">LA</div>
+                    <div class="user-info">
+                        <span class="name">Leonardo Andrade</span>
+                        <span class="role logout-action">Cerrar Sesión ↗</span>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="main-wrapper">
+                <header class="dashboard-header">
+                    <div class="header-title">
+                        <h1 id="header-title">Hola, Leo 👋</h1>
+                        <p id="header-subtitle">Aquí tienes el resumen de tu negocio de hoy.</p>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn-outline btn-small" onclick="appState.goToHome()" aria-label="Ir a inicio">🏠 Ir a Inicio</button>
+                        <button type="button" class="icon-btn" aria-label="Buscar">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="dashboard-content">
+                    <div id="sub-dashboard" class="sub-view active">
+                        <div class="kpi-grid">
+                            <div class="kpi-card"><div class="kpi-header"><span>Clientes Activos</span><div class="kpi-icon"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div></div><div class="kpi-value">42<span class="kpi-trend">+8 este mes</span></div></div>
+                            <div class="kpi-card"><div class="kpi-header"><span>Ingresos Mensuales</span><div class="kpi-icon"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div></div><div class="kpi-value">$2,450<span class="kpi-trend">+12%</span></div></div>
+                            <div class="kpi-card"><div class="kpi-header"><span>Rutinas Activas</span><div class="kpi-icon"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg></div></div><div class="kpi-value">120</div></div>
+                            <div class="kpi-card"><div class="kpi-header"><span>Dietas Asignadas</span><div class="kpi-icon"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 2v20"></path></svg></div></div><div class="kpi-value">80</div></div>
+                        </div>
+                        <div class="card-panel">
+                            <h3 class="card-panel-title">Últimas Actividades</h3>
+                            <div id="coach-activity-feed" class="dynamic-list"></div>
+                        </div>
+                    </div>
+
+                    <div id="sub-clientes" class="sub-view">
+                        <div class="toolbar">
+                            <div class="subtle-note strong">Listado de Alumnos</div>
+                            <button type="button" class="btn-primary" onclick="appState.openNewClient()">+ Nuevo Cliente</button>
+                        </div>
+                        <div id="coach-new-client-panel" class="card-panel" style="display: none;">
+                            <h3 class="card-panel-title">Registrar Nuevo Cliente</h3>
+                            <form id="coach-new-client-form" onsubmit="appState.createNewClient(event)">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Nombre Completo</label>
+                                        <input type="text" id="new-client-name" class="premium-input" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Documento</label>
+                                        <input type="text" id="new-client-document" class="premium-input" required>
+                                    </div>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Edad</label>
+                                        <input type="number" id="new-client-age" class="premium-input" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Peso</label>
+                                        <input type="text" id="new-client-weight" class="premium-input" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Objetivo</label>
+                                    <select id="new-client-goal" class="premium-select">
+                                        <option value="Hipertrofia">Hipertrofia</option>
+                                        <option value="Pérdida de Peso">Pérdida de Peso</option>
+                                        <option value="Cross Training">Cross Training</option>
+                                        <option value="Mantenimiento">Mantenimiento</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn-primary btn-block">Crear Cliente</button>
+                                <button type="button" class="btn-outline btn-small" onclick="appState.closeNewClientForm()" style="margin-top: 1rem;">Cancelar</button>
+                            </form>
+                        </div>
+                        <div class="card-panel">
+                            <table id="entrenador-clientes-table" class="data-table"></table>
+                        </div>
+                    </div>
+
+                    <div id="sub-entrenamientos" class="sub-view">
+                        <div class="card-panel">
+                            <h3 class="card-panel-title">Constructor de Rutinas</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Cliente</label>
+                                    <select id="constructor-client-select" class="premium-select" onchange="appState.populateTrainingBuilder()"></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Día</label>
+                                    <select id="constructor-day-select" class="premium-select" onchange="appState.populateTrainingBuilder()">
+                                        <option value="Lunes">Lunes</option>
+                                        <option value="Martes">Martes</option>
+                                        <option value="Miércoles">Miércoles</option>
+                                        <option value="Jueves">Jueves</option>
+                                        <option value="Viernes">Viernes</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Plan de entrenamiento</label>
+                                <textarea id="training-plan-input" class="premium-input" rows="6" placeholder="Ej: Press de banca | Pecho | 4 | 8-12 | 64 kg"></textarea>
+                            </div>
+                            <button type="button" class="btn-primary btn-block" onclick="appState.assignTrainingRoutine()">Asignar Rutina</button>
+                            <p class="subtle-note">Usa formato: Nombre | Músculo | Series | Reps | Carga</p>
+                        </div>
+                    </div>
+
+                    <div id="sub-reportes" class="sub-view">
+                        <div class="toolbar">
+                            <div class="toolbar-group">
+                                <label>Cliente</label>
+                                <select id="coach-report-client-select" class="premium-select" onchange="appState.updateCoachReport()"></select>
+                            </div>
+                            <div class="toolbar-group">
+                                <label>Métrica</label>
+                                <select id="coach-report-metric-select" class="premium-select" onchange="appState.updateCoachReport()">
+                                    <option value="Pecho">Pecho</option>
+                                    <option value="Espalda">Espalda</option>
+                                    <option value="Piernas">Piernas</option>
+                                    <option value="Hombros">Hombros</option>
+                                    <option value="Brazos">Brazos</option>
+                                    <option value="Abdomen">Abdomen</option>
+                                    <option value="Cardio">Cardio</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="card-panel">
+                            <h3 class="card-panel-title">Analíticas Mensuales</h3>
+                            <div class="chart-container"><canvas id="reportBarChart"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div id="sub-configuracion" class="sub-view">
+                        <div class="card-panel">
+                            <h3 class="card-panel-title">Configuración del Sistema</h3>
+                            <p class="subtle-note">Integración con agenda de entrenamiento y seguimiento automatizado activa.</p>
+                            <button type="button" class="btn-primary" onclick="appState.connectGoogleDrive()">Conectar Google Drive</button>
+                            <p class="subtle-note" id="drive-integration-status">Estado: No conectado</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script>
+        let clientesData = [
+            {
+                id: 1,
+                nombre: "Carlos Ruiz",
+                idDocument: "1726354890",
+                email: "carlos.ruiz@leo.fit",
+                edad: 28,
+                peso: "75 kg",
+                objetivo: "Hipertrofia",
+                estado: "Activo",
+                avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=Carlos",
+                nextSession: "Miércoles 16:00",
+                nextPayment: "28 ago",
+                weightHistory: [78, 77.4, 77.0, 76.5, 76.0, 75.0],
+                notifications: [
+                    { title: "Nuevo mensaje de Leo", message: "Ajusta la ingesta de carbohidratos para la fase de carga." },
+                    { title: "Pago confirmado", message: "Tu suscripción mensual está al día." }
+                ],
+                diet: [
+                    { time: "Desayuno", food: "4 claras + 2 huevos enteros, avena integral, frutas rojas" },
+                    { time: "Almuerzo", food: "220 g pechuga de pollo, arroz integral, brócoli al vapor" },
+                    { time: "Cena", food: "Salmón al horno, quinoa, espárragos" }
+                ],
+                workout: {
+                    "Lunes": [
+                        { muscle: "Pecho", name: "Press de banca", sets: "4", reps: "8-12", weight: "64 kg" },
+                        { muscle: "Pecho", name: "Fondos", sets: "3", reps: "10-12", weight: "Corporal" }
+                    ],
+                    "Martes": [
+                        { muscle: "Espalda", name: "Remo con barra", sets: "4", reps: "8-10", weight: "70 kg" },
+                        { muscle: "Espalda", name: "Dominadas asistidas", sets: "3", reps: "8-10", weight: "-" }
+                    ],
+                    "Miércoles": [
+                        { muscle: "Piernas", name: "Sentadillas", sets: "5", reps: "6-8", weight: "90 kg" },
+                        { muscle: "Piernas", name: "Peso muerto rumano", sets: "4", reps: "8-10", weight: "90 kg" }
+                    ],
+                    "Jueves": [
+                        { muscle: "Hombros", name: "Press militar", sets: "4", reps: "8-10", weight: "40 kg" },
+                        { muscle: "Hombros", name: "Elevaciones laterales", sets: "3", reps: "12-15", weight: "10 kg" }
+                    ],
+                    "Viernes": [
+                        { muscle: "Brazos", name: "Curl con barra", sets: "4", reps: "10-12", weight: "28 kg" },
+                        { muscle: "Brazos", name: "Extensión de tríceps", sets: "3", reps: "12", weight: "16 kg" }
+                    ]
+                },
+                reportStats: {
+                    "Pecho": [1200, 1360, 1460, 1580, 1720, 1860],
+                    "Espalda": [1120, 1270, 1390, 1500, 1630, 1780],
+                    "Piernas": [2100, 2260, 2380, 2500, 2680, 2850],
+                    "Hombros": [820, 920, 1020, 1140, 1250, 1360],
+                    "Brazos": [880, 980, 1050, 1130, 1220, 1310],
+                    "Abdomen": [520, 590, 640, 710, 760, 830],
+                    "Cardio": [320, 360, 410, 450, 490, 530]
+                }
+            },
+            {
+                id: 2,
+                nombre: "Abril Méndez",
+                idDocument: "1728456123",
+                email: "abril.mendez@leo.fit",
+                edad: 33,
+                peso: "68 kg",
+                objetivo: "Pérdida de Peso",
+                estado: "Activo",
+                avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=Abril",
+                nextSession: "Martes 18:00",
+                nextPayment: "01 sep",
+                weightHistory: [72, 71.5, 71.1, 70.6, 69.8, 68.0],
+                notifications: [
+                    { title: "Recordatorio de sesión", message: "Tu entrenamiento de movilidad comienza mañana a las 18:00." },
+                    { title: "Meta semanal", message: "Has superado el objetivo de cardio de la semana." }
+                ],
+                diet: [
+                    { time: "Desayuno", food: "Batido de proteína vegana, plátano, avena" },
+                    { time: "Almuerzo", food: "Ensalada de salmón, quinoa y espinacas" },
+                    { time: "Cena", food: "Pechuga de pavo, verduras asadas" }
+                ],
+                workout: {
+                    "Lunes": [
+                        { muscle: "Cardio", name: "HIIT en cinta", sets: "8", reps: "30 seg", weight: "-" },
+                        { muscle: "Piernas", name: "Zancadas", sets: "4", reps: "12", weight: "18 kg" }
+                    ],
+                    "Martes": [
+                        { muscle: "Espalda", name: "Superman", sets: "3", reps: "15", weight: "Corporal" },
+                        { muscle: "Abdomen", name: "Planchas", sets: "4", reps: "60 seg", weight: "-" }
+                    ],
+                    "Miércoles": [
+                        { muscle: "Cardio", name: "Remo", sets: "20 min", reps: "-", weight: "-" }
+                    ],
+                    "Jueves": [
+                        { muscle: "Full Body", name: "Circuito funcional", sets: "4", reps: "12", weight: "-" }
+                    ],
+                    "Viernes": [
+                        { muscle: "Core", name: "Ab wheel", sets: "3", reps: "12", weight: "-" }
+                    ]
+                },
+                reportStats: {
+                    "Pecho": [800, 860, 900, 940, 980, 1020],
+                    "Espalda": [900, 940, 980, 1020, 1060, 1100],
+                    "Piernas": [1300, 1380, 1450, 1510, 1580, 1650],
+                    "Hombros": [500, 540, 570, 600, 640, 680],
+                    "Brazos": [620, 660, 690, 720, 760, 800],
+                    "Abdomen": [420, 460, 490, 520, 560, 590],
+                    "Cardio": [650, 700, 760, 820, 880, 930]
+                }
+            },
+            {
+                id: 3,
+                nombre: "Martina Salazar",
+                idDocument: "1729147234",
+                email: "martina.salazar@leo.fit",
+                edad: 25,
+                peso: "61 kg",
+                objetivo: "Cross Training",
+                estado: "Activo",
+                avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=Martina",
+                nextSession: "Viernes 07:30",
+                nextPayment: "15 sep",
+                weightHistory: [63, 62.6, 62.2, 61.8, 61.4, 61.0],
+                notifications: [
+                    { title: "Reporte actualizado", message: "Leo ajustó la programación de sprints y movilidad." },
+                    { title: "Seguimiento de carga", message: "Incremento de volumen moderado para evitar fatiga." }
+                ],
+                diet: [
+                    { time: "Desayuno", food: "Yogur griego, granola, frutos rojos" },
+                    { time: "Almuerzo", food: "Ensalada de pollo, batata, aguacate" },
+                    { time: "Cena", food: "Pasta integral con verduras y atún" }
+                ],
+                workout: {
+                    "Lunes": [
+                        { muscle: "Cardio", name: "Sprints", sets: "10", reps: "30 seg", weight: "-" },
+                        { muscle: "Pecho", name: "Flexiones pliométricas", sets: "4", reps: "10", weight: "-" }
+                    ],
+                    "Martes": [
+                        { muscle: "Piernas", name: "Sentadillas con salto", sets: "4", reps: "15", weight: "-" }
+                    ],
+                    "Miércoles": [
+                        { muscle: "Espalda", name: "Remo con TRX", sets: "4", reps: "12", weight: "-" }
+                    ],
+                    "Jueves": [
+                        { muscle: "Core", name: "Crunch con cable", sets: "4", reps: "15", weight: "15 kg" }
+                    ],
+                    "Viernes": [
+                        { muscle: "Full Body", name: "Burpees espectaculares", sets: "5", reps: "12", weight: "-" }
+                    ]
+                },
+                reportStats: {
+                    "Pecho": [900, 940, 980, 1020, 1060, 1100],
+                    "Espalda": [1000, 1040, 1080, 1120, 1160, 1200],
+                    "Piernas": [1600, 1680, 1760, 1840, 1920, 2000],
+                    "Hombros": [680, 720, 760, 800, 840, 880],
+                    "Brazos": [760, 800, 840, 880, 920, 960],
+                    "Abdomen": [540, 580, 620, 660, 700, 740],
+                    "Cardio": [710, 760, 810, 860, 920, 980]
+                }
+            },
+            {
+                id: 4,
+                nombre: "Javier Torres",
+                idDocument: "1730056712",
+                email: "javier.torres@leo.fit",
+                edad: 38,
+                peso: "88 kg",
+                objetivo: "Mantenimiento",
+                estado: "Activo",
+                avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=Javier",
+                nextSession: "Miércoles 19:00",
+                nextPayment: "03 sep",
+                weightHistory: [89, 88.8, 88.4, 88.2, 88.1, 88.0],
+                notifications: [
+                    { title: "Sugerencia de recuperación", message: "Incluye movilidad activa después de la sesión de hoy." },
+                    { title: "Pago recurrente", message: "Recibo de la suscripción enviado a tu correo." }
+                ],
+                diet: [
+                    { time: "Desayuno", food: "Tostadas integrales, aguacate, huevo pochado" },
+                    { time: "Almuerzo", food: "Ensalada César con pollo, quinoa" },
+                    { time: "Cena", food: "Lomo de cerdo ligero, calabacín al horno" }
+                ],
+                workout: {
+                    "Lunes": [
+                        { muscle: "Espalda", name: "Peso muerto", sets: "4", reps: "6-8", weight: "120 kg" }
+                    ],
+                    "Martes": [
+                        { muscle: "Pecho", name: "Press inclinado", sets: "4", reps: "8-10", weight: "65 kg" }
+                    ],
+                    "Miércoles": [
+                        { muscle: "Hombros", name: "Press con mancuernas", sets: "4", reps: "10", weight: "22 kg" }
+                    ],
+                    "Jueves": [
+                        { muscle: "Piernas", name: "Prensa", sets: "4", reps: "10", weight: "160 kg" }
+                    ],
+                    "Viernes": [
+                        { muscle: "Core", name: "Rollout", sets: "3", reps: "12", weight: "-" }
+                    ]
+                },
+                reportStats: {
+                    "Pecho": [920, 940, 960, 980, 1000, 1020],
+                    "Espalda": [1150, 1170, 1190, 1210, 1230, 1250],
+                    "Piernas": [1850, 1880, 1900, 1920, 1950, 1980],
+                    "Hombros": [780, 800, 820, 840, 860, 880],
+                    "Brazos": [900, 920, 940, 960, 980, 1000],
+                    "Abdomen": [620, 640, 660, 680, 700, 720],
+                    "Cardio": [490, 510, 530, 550, 570, 590]
+                }
+            },
+            {
+                id: 5,
+                nombre: "Natalia Vega",
+                idDocument: "1731024485",
+                email: "natalia.vega@leo.fit",
+                edad: 31,
+                peso: "66 kg",
+                objetivo: "Tonificación",
+                estado: "Activo",
+                avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=Natalia",
+                nextSession: "Jueves 18:30",
+                nextPayment: "12 sep",
+                weightHistory: [67.2, 66.9, 66.7, 66.4, 66.1, 66.0],
+                notifications: [
+                    { title: "Resumen semanal", message: "Tu cuerpo respondió bien al trabajo de fuerza de esta semana." },
+                    { title: "Consejo nutricional", message: "Aumenta la ingesta de proteínas post entreno." }
+                ],
+                diet: [
+                    { time: "Desayuno", food: "Smoothie verde con proteína vegetal" },
+                    { time: "Almuerzo", food: "Salmón, batata y espárragos" },
+                    { time: "Cena", food: "Ensalada templada de quinoa y vegetales" }
+                ],
+                workout: {
+                    "Lunes": [
+                        { muscle: "Piernas", name: "Sentadilla frontal", sets: "4", reps: "8-10", weight: "55 kg" }
+                    ],
+                    "Martes": [
+                        { muscle: "Pecho", name: "Press de banca con mancuernas", sets: "4", reps: "10", weight: "18 kg" }
+                    ],
+                    "Miércoles": [
+                        { muscle: "Core", name: "Russian twist", sets: "4", reps: "20", weight: "8 kg" }
+                    ],
+                    "Jueves": [
+                        { muscle: "Espalda", name: "Pull-over", sets: "3", reps: "12", weight: "16 kg" }
+                    ],
+                    "Viernes": [
+                        { muscle: "Hombros", name: "Face pulls", sets: "4", reps: "15", weight: "12 kg" }
+                    ]
+                },
+                reportStats: {
+                    "Pecho": [860, 880, 900, 920, 940, 960],
+                    "Espalda": [930, 950, 970, 990, 1010, 1030],
+                    "Piernas": [1550, 1580, 1610, 1640, 1670, 1700],
+                    "Hombros": [650, 670, 690, 710, 730, 750],
+                    "Brazos": [700, 720, 740, 760, 780, 800],
+                    "Abdomen": [520, 540, 560, 580, 600, 620],
+                    "Cardio": [480, 500, 520, 540, 560, 580]
+                }
+            },
+            {
+                id: 6,
+                nombre: "Miguel Campos",
+                idDocument: "1732095718",
+                email: "miguel.campos@leo.fit",
+                edad: 34,
+                peso: "82 kg",
+                objetivo: "Fuerza Funcional",
+                estado: "Activo",
+                avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=Miguel",
+                nextSession: "Martes 19:30",
+                nextPayment: "07 sep",
+                weightHistory: [83.2, 82.8, 82.6, 82.4, 82.2, 82.0],
+                notifications: [
+                    { title: "Carga semanales actualizada", message: "Se incrementó el volumen de kettlebell en un 10%." },
+                    { title: "Consejo de movilidad", message: "Añade trabajo de flexibilidad antes de la sesión de piernas." }
+                ],
+                diet: [
+                    { time: "Desayuno", food: "Omelette proteico, tostada integral" },
+                    { time: "Almuerzo", food: "Bowl de arroz integral, ternera y verdes" },
+                    { time: "Cena", food: "Tilapia a la plancha, ensalada fresca" }
+                ],
+                workout: {
+                    "Lunes": [
+                        { muscle: "Full Body", name: "Circuito de kettlebell", sets: "5", reps: "12", weight: "16 kg" }
+                    ],
+                    "Martes": [
+                        { muscle: "Espalda", name: "Peso muerto con kettlebell", sets: "4", reps: "10", weight: "32 kg" }
+                    ],
+                    "Miércoles": [
+                        { muscle: "Cardio", name: "Cuerda rápida", sets: "8", reps: "45 seg", weight: "-" }
+                    ],
+                    "Jueves": [
+                        { muscle: "Piernas", name: "Step-ups con mancuernas", sets: "4", reps: "12", weight: "18 kg" }
+                    ],
+                    "Viernes": [
+                        { muscle: "Core", name: "Plancha lateral", sets: "4", reps: "45 seg", weight: "-" }
+                    ]
+                },
+                reportStats: {
+                    "Pecho": [1020, 1060, 1100, 1140, 1180, 1220],
+                    "Espalda": [1220, 1260, 1300, 1340, 1380, 1420],
+                    "Piernas": [1950, 2000, 2050, 2100, 2150, 2200],
+                    "Hombros": [760, 780, 800, 820, 840, 860],
+                    "Brazos": [950, 980, 1010, 1040, 1070, 1100],
+                    "Abdomen": [570, 600, 630, 660, 690, 720],
+                    "Cardio": [420, 450, 480, 510, 540, 570]
+                }
+            },
+            {
+                id: 7,
+                nombre: "Paula Ríos",
+                idDocument: "1733109854",
+                email: "paula.rios@leo.fit",
+                edad: 29,
+                peso: "59 kg",
+                objetivo: "Velocidad y Agilidad",
+                estado: "Activo",
+                avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=Paula",
+                nextSession: "Sábado 09:00",
+                nextPayment: "20 sep",
+                weightHistory: [59.4, 59.2, 59.1, 59.0, 58.9, 58.8],
+                notifications: [
+                    { title: "Nuevo benchmark", message: "Mejoraste tu tiempo de sprint en 0.3 segundos." },
+                    { title: "Plan de recuperación", message: "Incluye 10 minutos de foam roller tras pierna." }
+                ],
+                diet: [
+                    { time: "Desayuno", food: "Pan integral, aguacate y huevo duro" },
+                    { time: "Almuerzo", food: "Pechuga de pollo, quinoa y ensalada" },
+                    { time: "Cena", food: "Sopa de verduras, ensalada ligera" }
+                ],
+                workout: {
+                    "Lunes": [
+                        { muscle: "Piernas", name: "Sprints de 100 m", sets: "10", reps: "-", weight: "-" }
+                    ],
+                    "Martes": [
+                        { muscle: "Core", name: "Planchas con toque de hombros", sets: "4", reps: "20", weight: "-" }
+                    ],
+                    "Miércoles": [
+                        { muscle: "Cardio", name: "Trote de velocidad", sets: "25 min", reps: "-", weight: "-" }
+                    ],
+                    "Jueves": [
+                        { muscle: "Hombros", name: "Push press", sets: "4", reps: "8", weight: "24 kg" }
+                    ],
+                    "Viernes": [
+                        { muscle: "Full Body", name: "Agility ladder", sets: "6", reps: "-", weight: "-" }
+                    ]
+                },
+                reportStats: {
+                    "Pecho": [760, 780, 800, 820, 840, 860],
+                    "Espalda": [820, 840, 860, 880, 900, 920],
+                    "Piernas": [1420, 1460, 1500, 1540, 1580, 1620],
+                    "Hombros": [620, 640, 660, 680, 700, 720],
+                    "Brazos": [690, 710, 730, 750, 770, 790],
+                    "Abdomen": [450, 470, 490, 510, 530, 550],
+                    "Cardio": [730, 770, 810, 850, 900, 940]
+                }
+            },
+            {
+                id: 8,
+                nombre: "Bruno Lozano",
+                idDocument: "1734210986",
+                email: "bruno.lozano@leo.fit",
+                edad: 36,
+                peso: "91 kg",
+                objetivo: "Resistencia",
+                estado: "Activo",
+                avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=Bruno",
+                nextSession: "Jueves 17:00",
+                nextPayment: "09 sep",
+                weightHistory: [92.0, 91.6, 91.3, 91.1, 90.8, 91.0],
+                notifications: [
+                    { title: "Revisión de plan", message: "Se fortaleció el trabajo de piernas de alta resistencia." },
+                    { title: "Pago pendiente", message: "Tu siguiente factura vence en 5 días." }
+                ],
+                diet: [
+                    { time: "Desayuno", food: "Avena con proteína, frutos secos y plátano" },
+                    { time: "Almuerzo", food: "Filete de res magra, batata asada y brócoli" },
+                    { time: "Cena", food: "Pasta integral con pavo y espinacas" }
+                ],
+                workout: {
+                    "Lunes": [
+                        { muscle: "Cardio", name: "Resistencia en bici", sets: "45 min", reps: "-", weight: "-" }
+                    ],
+                    "Martes": [
+                        { muscle: "Piernas", name: "Sentadilla frontal", sets: "4", reps: "10", weight: "70 kg" }
+                    ],
+                    "Miércoles": [
+                        { muscle: "Espalda", name: "Remo con cable", sets: "4", reps: "12", weight: "52 kg" }
+                    ],
+                    "Jueves": [
+                        { muscle: "Pecho", name: "Press declinado", sets: "4", reps: "10", weight: "72 kg" }
+                    ],
+                    "Viernes": [
+                        { muscle: "Core", name: "Mountain climbers", sets: "5", reps: "45 seg", weight: "-" }
+                    ]
+                },
+                reportStats: {
+                    "Pecho": [980, 1020, 1060, 1100, 1140, 1180],
+                    "Espalda": [1280, 1320, 1360, 1400, 1440, 1480],
+                    "Piernas": [2150, 2200, 2250, 2300, 2350, 2400],
+                    "Hombros": [820, 840, 860, 880, 900, 920],
+                    "Brazos": [980, 1000, 1020, 1040, 1060, 1080],
+                    "Abdomen": [650, 680, 710, 740, 770, 800],
+                    "Cardio": [780, 820, 860, 900, 940, 980]
+                }
+            }
+        ];
+
+        let currentActiveClientId = 1;
+
+        const appState = {
+            currentView: 'view-splash',
+            currentSubView: 'client-sub-dashboard',
+            role: null,
+            clientChartInstance: null,
+            muscleChartInstance: null,
+            reportChartInstance: null,
+
+            navigate: function(viewId) {
+                const currentElement = document.getElementById(this.currentView);
+                if(currentElement) currentElement.classList.remove('active');
+                setTimeout(() => {
+                    if(currentElement) currentElement.style.display = 'none';
+                    const newElement = document.getElementById(viewId);
+                    if(newElement) {
+                        newElement.style.display = 'flex';
+                        setTimeout(() => { newElement.classList.add('active'); }, 50);
+                    }
+                    this.currentView = viewId;
+                }, 400);
+            },
+
+            goToHome: function() {
+                this.role = null;
+                this.navigate('view-splash');
+            },
+
+            logout: function() {
+                this.role = null;
+                this.navigate('view-role');
+            },
+
+            selectRole: function(selectedRole) {
+                this.role = selectedRole;
+                if(this.role === 'entrenador') {
+                    this.navigate('portal-entrenador');
+                    setTimeout(() => {
+                        this.navigatePortal('sub-dashboard', null);
+                        this.initCoachDashboard();
+                    }, 450);
+                } else {
+                    this.navigate('portal-cliente');
+                    this.initClientDashboard();
+                }
+            },
+
+            navigateClientPortal: function(subViewId, navElement, event) {
+                event = event || window.event;
+                if(event && event.preventDefault) {
+                    event.preventDefault();
+                }
+                if(navElement) {
+                    document.querySelectorAll('#portal-cliente .nav-item').forEach(el => el.classList.remove('active'));
+                    navElement.classList.add('active');
+                }
+                const oldView = document.getElementById(this.currentSubView);
+                const newView = document.getElementById(subViewId);
+                
+                if(oldView) oldView.classList.remove('active');
+                setTimeout(() => {
+                    if(oldView) oldView.style.display = 'none';
+                    if(newView) {
+                        newView.style.display = 'flex';
+                        this.updateClientHeader(subViewId);
+                        
+                        if(subViewId === 'client-sub-dashboard') this.initClientDashboard();
+                        if(subViewId === 'client-sub-perfil') this.initClientPerfil();
+                        if(subViewId === 'client-sub-progreso') this.initClientProgreso();
+                        if(subViewId === 'client-sub-rutina') this.initClientRutina();
+                        if(subViewId === 'client-sub-alimentacion') this.initClientAlimentacion();
+
+                        setTimeout(() => { newView.classList.add('active'); }, 50);
+                    }
+                    this.currentSubView = subViewId;
+                }, 300);
+            },
+
+            updateClientHeader: function(subViewId) {
+                const title = document.getElementById('client-header-title');
+                const subtitle = document.getElementById('client-header-subtitle');
+                const cliente = clientesData.find(c => c.id === currentActiveClientId);
+                
+                if(subViewId === 'client-sub-dashboard') {
+                    title.innerHTML = `Hola, ${cliente.nombre.split(' ')[0]} 👋`;
+                    subtitle.innerHTML = `Próxima sesión: ${cliente.nextSession} • Pago siguiente: ${cliente.nextPayment}`;
+                } else if(subViewId === 'client-sub-perfil') {
+                    title.innerHTML = "Mi Perfil Personal"; subtitle.innerHTML = "Actualiza tus datos y requerimientos.";
+                } else if(subViewId === 'client-sub-progreso') {
+                    title.innerHTML = "Analíticas de Progreso"; subtitle.innerHTML = "Evolución histórica filtrada por grupos musculares.";
+                } else if(subViewId === 'client-sub-rutina') {
+                    title.innerHTML = "Mis Rutinas Asignadas"; subtitle.innerHTML = "Consulta tus ejercicios, pesos y repeticiones día a día.";
+                } else if(subViewId === 'client-sub-alimentacion') {
+                    title.innerHTML = "Plan Nutricional"; subtitle.innerHTML = "Tus porciones y distribución diaria de alimentos.";
+                }
+            },
+
+            initClientDashboard: function() {
+                const cliente = clientesData.find(c => c.id === currentActiveClientId);
+                document.getElementById('dash-peso').innerHTML = cliente.peso;
+                document.getElementById('dash-objetivo').innerHTML = cliente.objetivo;
+                document.getElementById('client-sidebar-name').innerHTML = cliente.nombre;
+
+                const dietBox = document.getElementById('dash-diet-summary');
+                dietBox.innerHTML = '';
+                if(cliente.diet && cliente.diet.length > 0) {
+                    cliente.diet.forEach(d => {
+                        dietBox.innerHTML += `<div class="list-item"><div class="list-item-content"><span class="list-item-title diet-time">${d.time}</span><span class="list-item-desc diet-food">${d.food}</span></div></div>`;
+                    });
+                } else {
+                    dietBox.innerHTML = '<p class="list-placeholder">Sin plan nutricional activo.</p>';
+                }
+
+                const notifications = document.getElementById('dash-notifications');
+                notifications.innerHTML = '';
+                if(cliente.notifications && cliente.notifications.length) {
+                    cliente.notifications.forEach(note => {
+                        notifications.innerHTML += `<div class="list-item"><div class="list-item-content"><span class="list-item-title">${note.title}</span><span class="list-item-desc">${note.message}</span></div></div>`;
+                    });
+                } else {
+                    notifications.innerHTML = '<p class="list-placeholder">No hay notificaciones recientes.</p>';
+                }
+
+                const canvas = document.getElementById('clientProgressChart');
+                if(!canvas) return;
+                const ctx = canvas.getContext('2d');
+                if(this.clientChartInstance) this.clientChartInstance.destroy();
+
+                this.clientChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Evolución de Peso (kg)',
+                            data: cliente.weightHistory || [78, 77.2, 76.5, 76, 75.5, 75],
+                            borderColor: '#39FF88',
+                            backgroundColor: 'rgba(57, 255, 136, 0.12)',
+                            borderWidth: 3, tension: 0.3, fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { x: { grid: { display: false }, ticks: { color: '#aaa' } }, y: { grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: '#aaa' } } }
+                    }
+                });
+            },
+
+            initClientPerfil: function() {
+                const cliente = clientesData.find(c => c.id === currentActiveClientId);
+                document.getElementById('cp-nombre').value = cliente.nombre;
+                document.getElementById('cp-doc').value = cliente.idDocument;
+                document.getElementById('cp-edad').value = cliente.edad;
+                document.getElementById('cp-peso').value = cliente.peso;
+                document.getElementById('cp-objetivo').value = cliente.objetivo;
+            },
+
+            saveClientProfile: function(event) {
+                event.preventDefault();
+                const cliente = clientesData.find(c => c.id === currentActiveClientId);
+                cliente.nombre = document.getElementById('cp-nombre').value;
+                cliente.idDocument = document.getElementById('cp-doc').value;
+                cliente.edad = Number(document.getElementById('cp-edad').value);
+                cliente.peso = document.getElementById('cp-peso').value;
+                cliente.objetivo = document.getElementById('cp-objetivo').value;
+
+                alert('¡Datos actualizados correctamente!');
+                this.initClientDashboard();
+            },
+
+            openNewClient: function() {
+                const panel = document.getElementById('coach-new-client-panel');
+                if(panel) panel.style.display = 'block';
+                const nameInput = document.getElementById('new-client-name');
+                if(nameInput) nameInput.focus();
+            },
+
+            closeNewClientForm: function() {
+                const panel = document.getElementById('coach-new-client-panel');
+                if(panel) panel.style.display = 'none';
+                const form = document.getElementById('coach-new-client-form');
+                if(form) form.reset();
+            },
+
+            createNewClient: function(event) {
+                event.preventDefault();
+                const name = document.getElementById('new-client-name').value.trim();
+                const documentId = document.getElementById('new-client-document').value.trim();
+                const age = Number(document.getElementById('new-client-age').value);
+                const weight = document.getElementById('new-client-weight').value.trim();
+                const goal = document.getElementById('new-client-goal').value;
+
+                if(!name || !documentId || !age || !weight) {
+                    alert('Completa todos los campos para crear el cliente.');
+                    return;
+                }
+
+                const newClient = {
+                    id: clientesData.length ? Math.max(...clientesData.map(c => c.id)) + 1 : 1,
+                    nombre: name,
+                    idDocument: documentId,
+                    email: name.toLowerCase().replace(/\s+/g, '.') + '@leo.fit',
+                    edad: age,
+                    peso: weight,
+                    objetivo: goal,
+                    estado: 'Activo',
+                    avatar: `https://api.dicebear.com/7.x/notionists/svg?seed=${encodeURIComponent(name)}`,
+                    nextSession: 'Por definir',
+                    nextPayment: 'Pendiente',
+                    weightHistory: [Number(weight.replace(/[^0-9\.]/g, '')) || 70, 70, 70, 70, 70, 70],
+                    notifications: [
+                        { title: 'Cliente creado', message: 'Registra una primera sesión y dieta.' }
+                    ],
+                    diet: [],
+                    workout: {},
+                    reportStats: {
+                        Pecho: [0, 0, 0, 0, 0, 0],
+                        Espalda: [0, 0, 0, 0, 0, 0],
+                        Piernas: [0, 0, 0, 0, 0, 0],
+                        Hombros: [0, 0, 0, 0, 0, 0],
+                        Brazos: [0, 0, 0, 0, 0, 0],
+                        Abdomen: [0, 0, 0, 0, 0, 0],
+                        Cardio: [0, 0, 0, 0, 0, 0]
+                    }
+                };
+
+                clientesData.push(newClient);
+                this.closeNewClientForm();
+                this.initCoachDashboard();
+                alert('Cliente creado correctamente.');
+            },
+
+            populateCoachClientSelects: function() {
+                const clientSelect = document.getElementById('constructor-client-select');
+                const reportSelect = document.getElementById('coach-report-client-select');
+                if(!clientSelect || !reportSelect) return;
+                const options = clientesData.map(cliente => `<option value="${cliente.id}">${cliente.nombre}</option>`).join('');
+                clientSelect.innerHTML = options;
+                reportSelect.innerHTML = options;
+            },
+
+            populateTrainingBuilder: function() {
+                const clientSelect = document.getElementById('constructor-client-select');
+                const selectedClientId = Number(clientSelect.value || clientesData[0]?.id);
+                const day = document.getElementById('constructor-day-select').value;
+                const cliente = clientesData.find(c => c.id === selectedClientId);
+                const placeholder = cliente ? `Plan actual para ${cliente.nombre} (${day})` : 'Selecciona un cliente para construir la rutina.';
+                const input = document.getElementById('training-plan-input');
+                if(input) input.placeholder = placeholder;
+            },
+
+            assignTrainingRoutine: function() {
+                const clientId = Number(document.getElementById('constructor-client-select').value);
+                const day = document.getElementById('constructor-day-select').value;
+                const planText = document.getElementById('training-plan-input').value.trim();
+                const cliente = clientesData.find(c => c.id === clientId);
+
+                if(!cliente || !planText) {
+                    alert('Selecciona cliente y completa el plan de entrenamiento.');
+                    return;
+                }
+
+                const [name, muscle, sets, reps, weight] = planText.split('|').map(item => item.trim());
+                if(!name || !muscle || !sets || !reps || !weight) {
+                    alert('Usa el formato: Nombre | Músculo | Series | Reps | Carga');
+                    return;
+                }
+
+                cliente.workout = cliente.workout || {};
+                cliente.workout[day] = cliente.workout[day] || [];
+                cliente.workout[day].push({ muscle, name, sets, reps, weight });
+
+                document.getElementById('training-plan-input').value = '';
+                alert(`Rutina asignada a ${cliente.nombre} para ${day}.`);
+                this.initCoachDashboard();
+            },
+
+            renderCoachActivityFeed: function() {
+                const feed = document.getElementById('coach-activity-feed');
+                if(!feed) return;
+                const activities = [
+                    { title: 'Pago confirmado', message: 'Luis Rivera completó su suscripción mensual.' },
+                    { title: 'Rutina asignada', message: 'Nueva sesión de fuerza para Martina Salazar.' },
+                    { title: 'Información nutricional', message: 'Actualizada dieta de Abril Méndez.' }
+                ];
+                feed.innerHTML = activities.map(item => `
+                    <div class="list-item">
+                        <div class="list-item-content">
+                            <span class="list-item-title">${item.title}</span>
+                            <span class="list-item-desc">${item.message}</span>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            updateCoachReport: function() {
+                const clientId = Number(document.getElementById('coach-report-client-select').value);
+                const metric = document.getElementById('coach-report-metric-select').value;
+                const cliente = clientesData.find(c => c.id === clientId);
+                const stats = cliente && cliente.reportStats && cliente.reportStats[metric] ? cliente.reportStats[metric] : [250, 280, 310, 340, 370, 400];
+                const canvas = document.getElementById('reportBarChart');
+                if(!canvas) return;
+                const ctx = canvas.getContext('2d');
+                if(this.reportChartInstance) this.reportChartInstance.destroy();
+
+                this.reportChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'],
+                        datasets: [{
+                            label: `${cliente ? cliente.nombre : 'Cliente'} — ${metric}`,
+                            data: stats,
+                            borderColor: '#39FF88',
+                            backgroundColor: 'rgba(57,255,136,0.16)',
+                            fill: true,
+                            tension: 0.3,
+                            borderWidth: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { x: { grid: { display: false }, ticks: { color: '#aaa' } }, y: { grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: '#aaa' } } }
+                    }
+                });
+            },
+
+            connectGoogleDrive: function() {
+                const status = document.getElementById('drive-integration-status');
+                if(status) {
+                    status.innerText = 'Estado: Conectado a Google Drive';
+                }
+                alert('Google Drive conectado. Archivos de entrenamiento sincronizados.');
+            },
+
+            deleteClient: function(clientId) {
+                if(!confirm('¿Eliminar este cliente de forma permanente?')) return;
+                const index = clientesData.findIndex(c => c.id === clientId);
+                if(index === -1) return;
+                clientesData.splice(index, 1);
+                this.initCoachDashboard();
+                alert('Cliente eliminado.');
+            },
+
+            initCoachDashboard: function() {
+                const table = document.getElementById('entrenador-clientes-table');
+                if(!table) return;
+                let rows = `
+                    <thead class="table-header">
+                        <tr><th class="table-cell">Cliente</th><th class="table-cell">Objetivo</th><th class="table-cell">Próxima Sesión</th><th class="table-cell">Pago</th><th class="table-cell">Estado</th><th class="table-cell">Acciones</th></tr>
+                    </thead>
+                    <tbody>
+                `;
+
+                clientesData.forEach(cliente => {
+                    rows += `
+                        <tr class="table-row">
+                            <td class="table-cell">${cliente.nombre}</td>
+                            <td class="table-cell">${cliente.objetivo}</td>
+                            <td class="table-cell">${cliente.nextSession}</td>
+                            <td class="table-cell">${cliente.nextPayment}</td>
+                            <td class="table-cell"><span class="status-tag ${cliente.estado === 'Activo' ? 'active' : 'inactive'}">${cliente.estado}</span></td>
+                            <td class="table-cell"><button type="button" class="btn-outline btn-small" onclick="appState.deleteClient(${cliente.id})">Eliminar</button></td>
+                        </tr>
+                    `;
+                });
+
+                rows += '</tbody>';
+                table.innerHTML = rows;
+
+                const chartCanvas = document.getElementById('reportBarChart');
+                if(chartCanvas) {
+                    const ctx = chartCanvas.getContext('2d');
+                    if(this.reportChartInstance) this.reportChartInstance.destroy();
+
+                    this.reportChartInstance = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep'],
+                            datasets: [{
+                                label: 'Revenue / Mes',
+                                data: [1800, 2100, 2240, 2380, 2450, 2620],
+                                backgroundColor: 'rgba(57,255,136,0.35)',
+                                borderRadius: 8
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: { x: { grid: { display: false }, ticks: { color: '#aaa' } }, y: { grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: '#aaa' } } }
+                        }
+                    });
+                }
+                this.populateCoachClientSelects();
+                this.renderCoachActivityFeed();
+                this.updateCoachReport();
+            },
+
+            initClientProgreso: function() {
+                this.updateClientProgresoChart();
+            },
+
+            updateClientProgresoChart: function() {
+                const muscle = document.getElementById('progreso-muscle-select').value;
+                const cliente = clientesData.find(c => c.id === currentActiveClientId);
+                const stats = cliente.reportStats && cliente.reportStats[muscle] ? cliente.reportStats[muscle] : [500,600,700,800,900,1000];
+
+                document.getElementById('progreso-chart-title').innerHTML = `Evolución Histórica — ${muscle}`;
+
+                const canvas = document.getElementById('clientMuscleChart');
+                if(!canvas) return;
+                const ctx = canvas.getContext('2d');
+                if(this.muscleChartInstance) this.muscleChartInstance.destroy();
+
+                this.muscleChartInstance = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio'],
+                        datasets: [{
+                            label: `Volumen en ${muscle} (kg)`,
+                            data: stats,
+                            backgroundColor: '#39FF88',
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { x: { grid: { display: false }, ticks: { color: '#aaa' } }, y: { grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: '#aaa' } } }
+                    }
+                });
+            },
+
+            initClientRutina: function() {
+                this.renderClientRoutineDay();
+            },
+
+            renderClientRoutineDay: function() {
+                const day = document.getElementById('client-day-select').value;
+                const cliente = clientesData.find(c => c.id === currentActiveClientId);
+                const list = document.getElementById('client-routine-list');
+                list.innerHTML = '';
+
+                if(!cliente.workout || !cliente.workout[day] || cliente.workout[day].length === 0) {
+                    list.innerHTML = `<p class="list-placeholder">Día de descanso o sin ejercicios asignados para el ${day}.</p>`;
+                    return;
+                }
+
+                cliente.workout[day].forEach(item => {
+                    list.innerHTML += `
+                        <div class="list-item">
+                            <div class="list-item-content">
+                                <span class="list-item-title">${item.name} <span class="badge">${item.muscle}</span></span>
+                                <span class="list-item-desc">Series: <strong>${item.sets}</strong> | Repeticiones: <strong>${item.reps}</strong> | Carga: <strong>${item.weight}</strong></span>
+                            </div>
+                        </div>
+                    `;
+                });
+            },
+
+            initClientAlimentacion: function() {
+                const cliente = clientesData.find(c => c.id === currentActiveClientId);
+                const list = document.getElementById('client-diet-list');
+                list.innerHTML = '';
+
+                if(!cliente.diet || cliente.diet.length === 0) {
+                    list.innerHTML = '<p class="list-placeholder">No hay plan nutricional registrado.</p>';
+                    return;
+                }
+
+                cliente.diet.forEach(d => {
+                    list.innerHTML += `
+                        <div class="list-item">
+                            <div class="list-item-content">
+                                <span class="list-item-title diet-time">${d.time}</span>
+                                <span class="list-item-desc diet-food">${d.food}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+            },
+
+            navigatePortal: function(subViewId, navElement, event) {
+                event = event || window.event;
+                if(event && event.preventDefault) {
+                    event.preventDefault();
+                }
+                if(navElement) {
+                    document.querySelectorAll('#portal-entrenador .nav-item').forEach(el => el.classList.remove('active'));
+                    navElement.classList.add('active');
+                }
+                const oldView = document.querySelector('#portal-entrenador .sub-view.active');
+                const newView = document.getElementById(subViewId);
+                if(oldView) oldView.classList.remove('active');
+                setTimeout(() => {
+                    if(oldView) oldView.style.display = 'none';
+                    if(newView) {
+                        newView.style.display = 'flex';
+                        setTimeout(() => { newView.classList.add('active'); }, 50);
+                    }
+                    if(subViewId === 'sub-dashboard') this.initCoachDashboard();
+                    if(subViewId === 'sub-reportes') this.updateCoachReport();
+                    if(subViewId === 'sub-entrenamientos') this.populateTrainingBuilder();
+                }, 300);
+                return false;
+            }
+        };
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const heroBg = document.querySelector('.bg-custom-image');
+        let ticking = false;
+
+        const observedElements = document.querySelectorAll('.animate-up-1, .animate-up-2, .animate-up-3, .card-panel, .kpi-card, .role-card');
+        if(!prefersReducedMotion && 'IntersectionObserver' in window) {
+            const appearObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('observe-visible');
+                        appearObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.18 });
+            observedElements.forEach(el => {
+                el.classList.add('observe-hidden');
+                appearObserver.observe(el);
+            });
+        } else {
+            observedElements.forEach(el => el.classList.add('observe-visible'));
+        }
+
+        function updateHeroParallax() {
+            if(!heroBg || prefersReducedMotion) return;
+            const offset = Math.round(window.scrollY * 0.16);
+            heroBg.style.transform = `translate3d(0, ${offset}px, 0) scale(1.04)`;
+        }
+
+        window.addEventListener('scroll', () => {
+            if(prefersReducedMotion) return;
+            if(!ticking) {
+                window.requestAnimationFrame(() => {
+                    updateHeroParallax();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        window.addEventListener('load', () => {
+            if(!prefersReducedMotion) updateHeroParallax();
+        });
+    </script>
+</body>
+</html>
