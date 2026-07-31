@@ -507,75 +507,6 @@
                         </div>
                     </div>
 
-                    <div id="sub-alimentacion" class="sub-view">
-    <div class="card-panel">
-        <h3 class="card-panel-title">Plan Nutricional</h3>
-        <div class="form-grid">
-            <div class="form-group">
-                <label>Cliente</label>
-                <select id="nutrition-client-select" class="premium-select"></select>
-            </div>
-            <div class="form-group">
-                <label>Objetivo nutricional</label>
-                <select id="nutrition-goal-select" class="premium-select">
-                    <option value="Pérdida de peso">Pérdida de peso</option>
-                    <option value="Hipertrofia">Hipertrofia</option>
-                    <option value="Recomposición corporal">Recomposición corporal</option>
-                    <option value="Mantenimiento">Mantenimiento</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Calorías objetivo</label>
-                <input type="number" id="nutrition-calories" class="premium-input" min="0" />
-            </div>
-            <div class="form-group">
-                <label>Proteínas (g)</label>
-                <input type="number" id="nutrition-proteins" class="premium-input" min="0" />
-            </div>
-            <div class="form-group">
-                <label>Carbohidratos (g)</label>
-                <input type="number" id="nutrition-carbs" class="premium-input" min="0" />
-            </div>
-            <div class="form-group">
-                <label>Grasas (g)</label>
-                <input type="number" id="nutrition-fats" class="premium-input" min="0" />
-            </div>
-            <div class="form-group">
-                <label>Agua diaria (L)</label>
-                <input type="number" id="nutrition-water" class="premium-input" min="0" step="0.1" />
-            </div>
-        </div>
-        <button type="button" class="btn-primary btn-block" onclick="appState.newNutritionPlan()">Nuevo Plan</button>
-        <div class="panel--spaced">
-            <button type="button" class="btn-primary btn-block" onclick="appState.saveNutritionPlan()">Guardar Plan</button>
-        </div>
-        <div class="panel--spaced">
-            <button type="button" class="btn-outline btn-small" onclick="appState.addNutritionMeal()">+ Agregar comida</button>
-        </div>
-        <div class="table-responsive">
-            <table class="data-table" id="nutrition-meals-table">
-                <thead>
-                    <tr>
-                        <th>Comida</th>
-                        <th>Hora</th>
-                        <th>Alimento</th>
-                        <th>Cantidad</th>
-                        <th>Unidad</th>
-                        <th>Calorías</th>
-                        <th>Proteínas</th>
-                        <th>Carbohidratos</th>
-                        <th>Grasas</th>
-                        <th>Observaciones</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-
                     <div id="client-sub-alimentacion" class="sub-view">
                         <div class="card-panel">
                             <h3 class="card-panel-title">Tu Plan Nutricional Asignado</h3>
@@ -782,6 +713,80 @@
                             </div>
                             <button type="button" class="btn-primary btn-block" onclick="appState.assignTrainingRoutine()">Asignar Rutina</button>
                             <p class="subtle-note">Completa los campos del ejercicio para asignarlo correctamente al cliente.</p>
+                        </div>
+                    </div>
+
+                    <div id="sub-alimentacion" class="sub-view">
+                        <div class="card-panel">
+                            <h3 class="card-panel-title">Información general del plan</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Cliente</label>
+                                    <select id="nutrition-client-select" class="premium-select"></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Objetivo nutricional</label>
+                                    <select id="nutrition-goal-select" class="premium-select">
+                                        <option value="Pérdida de peso">Pérdida de peso</option>
+                                        <option value="Hipertrofia">Hipertrofia</option>
+                                        <option value="Recomposición corporal">Recomposición corporal</option>
+                                        <option value="Mantenimiento">Mantenimiento</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Calorías objetivo</label>
+                                    <input type="number" id="nutrition-calories" class="premium-input" min="0" />
+                                </div>
+                                <div class="form-group">
+                                    <label>Proteínas (g)</label>
+                                    <input type="number" id="nutrition-proteins" class="premium-input" min="0" />
+                                </div>
+                                <div class="form-group">
+                                    <label>Carbohidratos (g)</label>
+                                    <input type="number" id="nutrition-carbs" class="premium-input" min="0" />
+                                </div>
+                                <div class="form-group">
+                                    <label>Grasas (g)</label>
+                                    <input type="number" id="nutrition-fats" class="premium-input" min="0" />
+                                </div>
+                                <div class="form-group">
+                                    <label>Agua diaria (L)</label>
+                                    <input type="number" id="nutrition-water" class="premium-input" min="0" step="0.1" />
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 0.75rem; align-items: center; margin-top: 1.25rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                                <button type="button" class="btn-outline btn-small" onclick="appState.newNutritionPlan()">+ Nuevo Plan</button>
+                                <button type="button" class="btn-primary btn-small" onclick="appState.saveNutritionPlan()">Guardar Plan</button>
+                            </div>
+
+                            <div style="margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+                                    <h3 class="card-panel-title" style="margin: 0;">Distribución diaria de comidas</h3>
+                                    <button type="button" class="btn-outline btn-small" onclick="appState.addNutritionMeal()">+ Agregar comida</button>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="data-table" id="nutrition-meals-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Comida</th>
+                                                <th>Hora</th>
+                                                <th>Alimento</th>
+                                                <th>Cantidad</th>
+                                                <th>Unidad</th>
+                                                <th>Calorías</th>
+                                                <th>Proteínas</th>
+                                                <th>Carbohidratos</th>
+                                                <th>Grasas</th>
+                                                <th>Observaciones</th>
+                                                <th>Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -1464,11 +1469,117 @@
             populateCoachClientSelects: function() {
                 const clientSelect = document.getElementById('constructor-client-select');
                 const reportSelect = document.getElementById('coach-report-client-select');
-                if(!clientSelect || !reportSelect) return;
+                const nutritionSelect = document.getElementById('nutrition-client-select');
                 const options = clientesData.map(cliente => `<option value="${cliente.id}">${cliente.nombre}</option>`).join('');
-                clientSelect.innerHTML = options;
-                reportSelect.innerHTML = options;
+                if(clientSelect) clientSelect.innerHTML = options;
+                if(reportSelect) reportSelect.innerHTML = options;
+                if(nutritionSelect) {
+                    nutritionSelect.innerHTML = options;
+                    nutritionSelect.onchange = () => this.loadCoachNutritionPlan();
+                }
                 this.updateExerciseOptions();
+            },
+
+            loadCoachNutritionPlan: function() {
+                const select = document.getElementById('nutrition-client-select');
+                if(!select || !select.value) return;
+                const clientId = Number(select.value);
+                const cliente = clientesData.find(c => c.id === clientId);
+                const tbody = document.querySelector('#nutrition-meals-table tbody');
+                if(!tbody) return;
+                tbody.innerHTML = '';
+                if(cliente && cliente.diet && cliente.diet.length > 0) {
+                    cliente.diet.forEach(meal => this.addNutritionMeal(meal));
+                } else {
+                    this.addNutritionMeal();
+                }
+            },
+
+            addNutritionMeal: function(meal = {}) {
+                const tbody = document.querySelector('#nutrition-meals-table tbody');
+                if(!tbody) return;
+                const tr = document.createElement('tr');
+                tr.className = 'table-row';
+                tr.innerHTML = `
+                    <td><input type="text" class="premium-input meal-time" value="${meal.time || 'Desayuno'}" placeholder="Desayuno"></td>
+                    <td><input type="text" class="premium-input meal-hour" value="${meal.hour || '08:00'}" style="width: 70px;"></td>
+                    <td><input type="text" class="premium-input meal-food" value="${meal.food || ''}" placeholder="Alimento"></td>
+                    <td><input type="text" class="premium-input meal-quantity" value="${meal.quantity || '1 porción'}" style="width: 90px;"></td>
+                    <td><input type="text" class="premium-input meal-unit" value="${meal.unit || 'g'}" style="width: 60px;"></td>
+                    <td><input type="number" class="premium-input meal-calories" value="${meal.calories || 0}" style="width: 70px;"></td>
+                    <td><input type="number" class="premium-input meal-proteins" value="${meal.proteins || 0}" style="width: 70px;"></td>
+                    <td><input type="number" class="premium-input meal-carbs" value="${meal.carbs || 0}" style="width: 70px;"></td>
+                    <td><input type="number" class="premium-input meal-fats" value="${meal.fats || 0}" style="width: 70px;"></td>
+                    <td><input type="text" class="premium-input meal-obs" value="${meal.observations || ''}" placeholder="Obs."></td>
+                    <td><button type="button" class="btn-outline btn-small" onclick="this.closest('tr').remove()">X</button></td>
+                `;
+                tbody.appendChild(tr);
+            },
+
+            newNutritionPlan: function() {
+                const tbody = document.querySelector('#nutrition-meals-table tbody');
+                if(tbody) tbody.innerHTML = '';
+                const calories = document.getElementById('nutrition-calories');
+                const proteins = document.getElementById('nutrition-proteins');
+                const carbs = document.getElementById('nutrition-carbs');
+                const fats = document.getElementById('nutrition-fats');
+                const water = document.getElementById('nutrition-water');
+                if(calories) calories.value = '';
+                if(proteins) proteins.value = '';
+                if(carbs) carbs.value = '';
+                if(fats) fats.value = '';
+                if(water) water.value = '';
+                this.addNutritionMeal();
+            },
+
+            saveNutritionPlan: function() {
+                const select = document.getElementById('nutrition-client-select');
+                if(!select || !select.value) {
+                    alert('Selecciona un cliente.');
+                    return;
+                }
+                const clientId = Number(select.value);
+                const cliente = clientesData.find(c => c.id === clientId);
+                if(!cliente) {
+                    alert('Cliente no encontrado.');
+                    return;
+                }
+
+                const goalSelect = document.getElementById('nutrition-goal-select');
+                if(goalSelect && goalSelect.value) {
+                    cliente.objetivo = goalSelect.value;
+                }
+
+                const rows = document.querySelectorAll('#nutrition-meals-table tbody tr');
+                const diet = [];
+
+                rows.forEach(tr => {
+                    const time = tr.querySelector('.meal-time')?.value.trim() || 'Comida';
+                    const food = tr.querySelector('.meal-food')?.value.trim() || '';
+                    const quantity = tr.querySelector('.meal-quantity')?.value.trim() || '';
+                    const calories = Number(tr.querySelector('.meal-calories')?.value) || 0;
+                    const proteins = Number(tr.querySelector('.meal-proteins')?.value) || 0;
+                    const carbs = Number(tr.querySelector('.meal-carbs')?.value) || 0;
+                    const fats = Number(tr.querySelector('.meal-fats')?.value) || 0;
+                    const obs = tr.querySelector('.meal-obs')?.value.trim() || '';
+
+                    if(food || time) {
+                        diet.push({
+                            time: time,
+                            food: food,
+                            quantity: quantity,
+                            calories: calories,
+                            proteins: proteins,
+                            carbs: carbs,
+                            fats: fats,
+                            water: Number(document.getElementById('nutrition-water')?.value) || 250,
+                            observations: obs
+                        });
+                    }
+                });
+
+                cliente.diet = diet;
+                alert(`Plan nutricional guardado exitosamente para ${cliente.nombre}.`);
             },
 
             exerciseLibrary: {
@@ -1782,6 +1893,10 @@
                     if(subViewId === 'sub-dashboard') this.initCoachDashboard();
                     if(subViewId === 'sub-reportes') this.updateCoachReport();
                     if(subViewId === 'sub-entrenamientos') this.populateTrainingBuilder();
+                    if(subViewId === 'sub-alimentacion') {
+                        this.populateCoachClientSelects();
+                        this.loadCoachNutritionPlan();
+                    }
                 }, 300);
                 return false;
             },
@@ -1793,7 +1908,7 @@
             renderCoachActivityFeed: function() {
                 console.log('Activity feed rendered');
             }
-
+        };
 
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const heroBg = document.querySelector('.bg-custom-image');
